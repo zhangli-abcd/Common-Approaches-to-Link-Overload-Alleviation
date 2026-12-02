@@ -253,15 +253,16 @@ Local Congestion Mitigation (LCM) specified in {{LCM}} is a controller-based tac
 
 LCM operates as a closed-loop controller-driven workflow. Crosswork Data Gateway (CDG) collects interface-level statistics from network elements. The controller maintains real-time network state and detects when a link is overloaded when measured utilization exceeds user configured thresholds. It computes how much optimizable traffic volume needs to be offloaded to relieve the link overload. A Segment Routing Path Computation Element (SR PCE) calculates suitable alternate paths and deploys temporary tactical SR-TE policies on headend nodes. ECMP splits traffic across multiple parallel tactical SR-TE policies to achieve the target offloaded volume. After the link has become less loaded and once hold-margin conditions are satisfied, the controller removes temporary tactical policies and reverts traffic back to native IGP forwarding to avoid persistent policy churn.
 
-LCM relies on BGP-LS {{?RFC9552}} or the active IGP to collect real-time topology information. PCEP {{?RFC5440}} is required between the SR PCE and PCC routers for installation and removal of PCE-initiated SR-TE policies. gRPC or SNMP is used for statistics telemetry collection. Headend routers must support PCE-initiated SR-TE policies with autoroute steering and ECMP over multiple parallel SR-TE policies.
+LCM relies on BGP-LS {{?RFC9552}} or IGP to collect real-time topology information. PCEP {{?RFC5440}} is required between the SR PCE and PCC routers for installation and removal of PCE-initiated SR-TE policies. gRPC or SNMP is used for statistics telemetry collection. Headend routers must support PCE-initiated SR-TE policies with autoroute steering and ECMP over multiple parallel SR-TE policies.
 
-## Telemetry-Driven Stateful PCE Optimization {#sec-approach-TSPO}
+## Telemetry-Driven Stateful PCE Optimization {#sec-approach-TDCO}
 
-Telemetry-Driven Stateful PCE Optimization (TSPO) is a centralized closed-loop mechanism to alleviate link overload autonomously, without operator approval for individual steering actions. It applies to RSVP-TE LSPs or SR Policy tunnels delegated to or initiated by a stateful PCE.
+Telemetry-Driven Congestion Optimization (TDCO) {{?I-D.stone-rtgwg-telemetry-optimization}} is a solution in which a centralized controller uses near-real-time per-tunnel demand and per-interface traffic measurements to prevent and alleviate link overload autonomously, without operator approval for individual steering actions. It applies to RSVP-TE LSPs or SR Policy tunnels that can be changed by a controller.
 
-Currently, TSPO is a proprietary solution from Nokia, although there is a plan to document it in an Internet-Draft.
+When the measured load on a link exceeds the trigger threshold, and this is sustained for a specific time, the controller calculates the excess of the link load above the target threshold. It then selects TE tunnels based on the optimization policy, and re-routes only those TE tunnels to alternate paths. Alternate paths are computed with each TE tunnel's full TE constraint set and with its optimization objective. Path computation is bandwidth-aware, the measured demand of TE tunnels and loda of cnadidate links are awared.
 
-In TSPO, the PCE obtains topology and link capacity via BGP-LS {{?RFC9552}} or IGP, and near-real-time tunnel-level traffic demand from streaming telemetry, IPFIX {{?RFC7011}} flow collection or PCEP {{?RFC5440}} bandwidth-utilization reports. It proactively prefers links that will not push the link past overload thresholds during tunnel path computation. When a link exceeds its overload threshold, the PCE selects the minimal set of tunnels diverting to alternate paths that are computed with each tunnel's full TE constraint set.
+
+TDCO collect topology and link capacity via BGP-LS {{?RFC9552}} or IGP, and near-real-time tunnel-level traffic demand from streaming telemetry, IPFIX {{?RFC7011}} flow collection or PCEP {{?RFC5440}} bandwidth-utilization reports. The load on each link is collected via streaming telemetry and the Unidirectional Utilized Bandwidth carried in IGP/BGP-LS TE metric extensions.
 
 # Applicability to Different Scenarios {#sec-applicability}
 
@@ -329,21 +330,22 @@ Key deployment considerations:
 
 - Requires SR-TE policies and ECMP over multiple parallel policies.
 
-## Scenario 5: Autonomous Controller-Based Optimization
+## Scenario 5: Autonomous Controller-Based Optimization{#sec-scenario-TDCO}
 
-Characteristics: A stateful PCE manages the network's tunnels (RSVP-TE LSPs and/or SR Policies), and traffic demand is available from streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP reporting {{?I-D.gandhi-pce-pm}}. The operator wants overload to be alleviated automatically, without approving individual actions, while keeping full TE constraint compliance and bandwidth awareness for re-routed traffic. Overload events may be transient or sustained. The operator prefers minimal, incremental adjustment to network-wide re-optimization.
+Characteristics: A controller manages the network's tunnels (RSVP-TE LSPs and/or SR Policies), and traffic demand is available from streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP reporting {{?I-D.gandhi-pce-pm}}. The operator wants overload to be alleviated automatically, without approving individual actions, while keeping full TE constraint compliance and bandwidth awareness for re-routed traffic. Overload events may be transient or sustained. The operator prefers minimal, incremental adjustment to network-wide re-optimization.
 
-Applicable approach: Telemetry-Driven Stateful PCE Optimization {{sec-approach-TSPO}}.
+Applicable approach: Telemetry-Driven Congestion Optimization {{sec-approach-TDCO}}.
 
-TSPO fits when the network deployment relies on a stateful PCE for tunnel placement and most of the traffic is forwarded within tunnels.
+TDCO fits when the network deployment relies on a controller for tunnel placement and most of the traffic is forwarded within tunnels.
 
 Key deployment considerations:
+ 
+* TDCO can only relieve overload by moving traffic that it controls and is permitted by policy to move.
 
-*  Requires a stateful PCE, PCEP delegation or PCE-initiated tunnels, and a topology feed (BGP-LS or IGP).
+* Headends can change the path of a TE tunnel without disrupting its traffic, for example by make-before-break.
 
-*  Requires a telemetry or flow-collection pipeline. Responsiveness is bounded by the collection interval and by the configured damping.
+* The demand of each controlled TE tunnel can be measured in near real time, and the load of each link can be measured.
 
-*  Traffic is steered within TE tunnels. Traffic that is not carried in managed tunnels is counted in link load but cannot be steered directly.
 
 ## Summary {#sec-scenario-summary}
 
@@ -351,9 +353,9 @@ Key deployment considerations:
 |----------|-------------------|----------------------|------------------|
 | Scenario1 | Distributed, Flex-Algo available | DCM | Flex-Algo + extended admin groups |
 | Scenario2 | Distributed, SR-TE available | EBR	| SR-TE data plane + IGP TE metrics (bandwidth related metrics) |
-| Scenario3 | Controller-based, human oversight required | LCM |	Controller + SR-TE policy support |
-| Scenario4 | Distributed Alleviation with Existing Alternate Paths | TTE | Existing bandwidth-engineering and protection mechanisms |
-| Scenario5 | Controller-based, autonomous| TSPO  | Stateful PCE + telemetry or flow collection  |
+| Scenario3 | Distributed Alleviation with Existing Alternate Paths | TTE | Existing bandwidth-engineering and protection mechanisms |
+| Scenario4 | Controller-based, human oversight required | LCM |	Controller + SR-TE policy support |
+| Scenario5 | Controller-based, autonomous| TDCO  | Controller + telemetry or flow collection  |
 
 These scenarios are not mutually exclusive, a network may deploy controller-based approaches for congestion caused by TE traffic while also relying on distributed approaches for congestion caused by BE traffic. In some deployments, multiple approaches' prerequisite may be satisfied by one network. When several mechanisms are technically viable, operators can compare them using more evaluation criteria, including but are not limited to: responsiveness, scope of action, bandwidth awareness, compatibility, oscillation avoidance, secondary congestion avoidance, and multi-point congestion. These criteria help identify which approach best matches the operator’s priorities and risk tolerance.
 
