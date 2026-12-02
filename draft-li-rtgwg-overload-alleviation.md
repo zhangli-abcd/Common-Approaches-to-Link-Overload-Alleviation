@@ -336,7 +336,6 @@ Characteristics: A controller manages the network's tunnels (RSVP-TE LSPs and/or
 Applicable approach: Telemetry-Driven Congestion Optimization {{sec-approach-TDCO}}.
 
 TDCO fits when the network deployment relies on a controller for tunnel placement and most of the traffic is forwarded within tunnels.
-
 Key deployment considerations:
 
 * TDCO can only relieve overload by moving traffic that it controls and is permitted by policy to move.
