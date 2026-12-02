@@ -261,7 +261,6 @@ Telemetry-Driven Congestion Optimization (TDCO) {{?I-D.stone-rtgwg-telemetry-opt
 
 When the measured load on a link exceeds the trigger threshold, and this is sustained for a specific time, the controller calculates the excess of the link load above the target threshold. It then selects TE tunnels based on the optimization policy, and re-routes only those TE tunnels to alternate paths. Alternate paths are computed with each TE tunnel's full TE constraint set and with its optimization objective. Path computation is bandwidth-aware, the measured demand of TE tunnels and loda of cnadidate links are awared.
 
-
 TDCO collect topology and link capacity via BGP-LS {{?RFC9552}} or IGP, and near-real-time tunnel-level traffic demand from streaming telemetry, IPFIX {{?RFC7011}} flow collection or PCEP {{?RFC5440}} bandwidth-utilization reports. The load on each link is collected via streaming telemetry and the Unidirectional Utilized Bandwidth carried in IGP/BGP-LS TE metric extensions.
 
 # Applicability to Different Scenarios {#sec-applicability}
@@ -339,7 +338,7 @@ Applicable approach: Telemetry-Driven Congestion Optimization {{sec-approach-TDC
 TDCO fits when the network deployment relies on a controller for tunnel placement and most of the traffic is forwarded within tunnels.
 
 Key deployment considerations:
- 
+
 * TDCO can only relieve overload by moving traffic that it controls and is permitted by policy to move.
 
 * Headends can change the path of a TE tunnel without disrupting its traffic, for example by make-before-break.
