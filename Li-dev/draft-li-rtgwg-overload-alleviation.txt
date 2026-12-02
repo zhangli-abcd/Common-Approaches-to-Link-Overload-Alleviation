@@ -774,7 +774,6 @@ Table of Contents
 
    TDCO fits when the network deployment relies on a controller for
    tunnel placement and most of the traffic is forwarded within tunnels.
-
    Key deployment considerations:
 
    *  TDCO can only relieve overload by moving traffic that it controls

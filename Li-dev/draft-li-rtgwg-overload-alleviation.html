@@ -1646,17 +1646,17 @@ They can rapidly bring an overloaded link back within acceptable utilization lim
         </h3>
 <p id="section-5.5-1">Characteristics: A controller manages the network's tunnels (RSVP-TE LSPs and/or SR Policies), and traffic demand is available from streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP reporting <span>[<a href="#I-D.gandhi-pce-pm" class="cite xref">I-D.gandhi-pce-pm</a>]</span>. The operator wants overload to be alleviated automatically, without approving individual actions, while keeping full TE constraint compliance and bandwidth awareness for re-routed traffic. Overload events may be transient or sustained. The operator prefers minimal, incremental adjustment to network-wide re-optimization.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
 <p id="section-5.5-2">Applicable approach: Telemetry-Driven Congestion Optimization <a href="#sec-approach-TDCO" class="auto internal xref">Section 4.6</a>.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
-<p id="section-5.5-3">TDCO fits when the network deployment relies on a controller for tunnel placement and most of the traffic is forwarded within tunnels.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
-<p id="section-5.5-4">Key deployment considerations:<a href="#section-5.5-4" class="pilcrow">¶</a></p>
+<p id="section-5.5-3">TDCO fits when the network deployment relies on a controller for tunnel placement and most of the traffic is forwarded within tunnels.
+Key deployment considerations:<a href="#section-5.5-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.5-5.1">
-            <p id="section-5.5-5.1.1">TDCO can only relieve overload by moving traffic that it controls and is permitted by policy to move.<a href="#section-5.5-5.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.5-4.1">
+            <p id="section-5.5-4.1.1">TDCO can only relieve overload by moving traffic that it controls and is permitted by policy to move.<a href="#section-5.5-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.5-5.2">
-            <p id="section-5.5-5.2.1">Headends can change the path of a TE tunnel without disrupting its traffic, for example by make-before-break.<a href="#section-5.5-5.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.5-4.2">
+            <p id="section-5.5-4.2.1">Headends can change the path of a TE tunnel without disrupting its traffic, for example by make-before-break.<a href="#section-5.5-4.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-5.5-5.3">
-            <p id="section-5.5-5.3.1">The demand of each controlled TE tunnel can be measured in near real time, and the load of each link can be measured.<a href="#section-5.5-5.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.5-4.3">
+            <p id="section-5.5-4.3.1">The demand of each controlled TE tunnel can be measured in near real time, and the load of each link can be measured.<a href="#section-5.5-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
