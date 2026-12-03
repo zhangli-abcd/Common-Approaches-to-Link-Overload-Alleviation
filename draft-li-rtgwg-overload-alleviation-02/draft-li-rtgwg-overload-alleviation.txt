@@ -5,10 +5,10 @@
 Routing Area Working Group                                      L. Zhang
 Internet-Draft                                                    Huawei
 Intended status: Informational                                 A. Farrel
-Expires: 6 May 2027                                   Old Dog Consulting
+Expires: 6 June 2027                                  Old Dog Consulting
                                                                P. Psenak
                                                            Cisco Systems
-                                                         2 November 2026
+                                                         3 December 2026
 
 
              Common Approaches to Link Overload Alleviation
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -89,7 +89,8 @@ Table of Contents
      2.3.  Required Responsiveness
      2.4.  Traffic Reversion
      2.5.  Comparison with Link Failure
-     2.6.  Discussion of Transport-Level Congestion Control
+     2.6.  Comparison with Strategic Traffic Optimization
+     2.7.  Discussion of Transport-Level Congestion Control
    3.  Functional Model
      3.1.  Functional Actions
      3.2.  Key Action Points
@@ -99,14 +100,17 @@ Table of Contents
      4.3.  Tactical Traffic Engineering
      4.4.  Congestion Avoidance using Segment Routing
      4.5.  Local Congestion Management
+     4.6.  Telemetry-Driven Stateful PCE Optimization
    5.  Applicability to Different Scenarios
      5.1.  Scenario 1: Distributed Alleviation with Flex-Algo Support
      5.2.  Scenario 2: Distributed Alleviation with SR-TE Capability
-     5.3.  Scenario 3: Controller-Based Alleviation with Human
-           Oversight
-     5.4.  Scenario 4: Distributed Alleviation with Existing Alternate
+     5.3.  Scenario 3: Distributed Alleviation with Existing Alternate
            Paths {sec-scenario-tte}
-     5.5.  Summary
+     5.4.  Scenario 4: Controller-Based Alleviation with Human
+           Oversight
+     5.5.  Scenario 5: Autonomous Controller-Based
+           Optimization{#sec-scenario-TDCO}
+     5.6.  Summary
    6.  Deployment and Implementation Experience
    7.  Security Considerations
    8.  Operational Considerations
@@ -163,7 +167,7 @@ Table of Contents
    from network failure conditions.  Such overload may be short-term
    (for example, quick bursts of traffic) or may be longer-lasting.
    Short-term overload may be detected, notified, and rectified by
-   congestion notification and mitigation mechanisms (see Section 2.6),
+   congestion notification and mitigation mechanisms (see Section 2.7),
    but more permanent overload situations need more strategic solutions.
 
    Various solutions (see Section 4) provide mechanisms to detect and
@@ -197,7 +201,7 @@ Table of Contents
    take action to alleviate the link overload, thus preventing any
    impact on the traffic.
 
-   Except when referring to congestion as defined in Section 2.6, this
+   Except when referring to congestion as defined in Section 2.7, this
    document uses the term "link overload".  Note that "Distributed
    Congestion Mitigation" (DCM) discussed in {sec-approach-DCM} is a
    prior term, but is described in this document in terms of link
@@ -268,7 +272,36 @@ Table of Contents
    all of the traffic.  However, it may provide a basis for, or
    conceptual input to, solutions for link overload.
 
-2.6.  Discussion of Transport-Level Congestion Control
+2.6.  Comparison with Strategic Traffic Optimization
+
+   Traffic Engineering and traffic optimization may be categorized as
+   tactical or strategic [RFC9522].  These two classes of mechanisms are
+   distinct in timescale, scope, and objective.  They are complementary
+   and may coexist within the same network deployment.
+
+   Tactical mechanisms aim to react quickly once overload is detected,
+   on the order of a few seconds, and apply local traffic steering
+   actions.  They can rapidly bring an overloaded link back within
+   acceptable utilization limits by locally adjusting forwarding for
+   selected flows.
+
+   Strategic mechanisms operate over a longer timescale, ranging from
+   minutes to hours.  They perform network-wide traffic re-optimization,
+   typically relying on a global view of topology, traffic demand
+   matrices, and long-term resource constraints.  Strategic optimization
+   addresses persistent overload conditions that cannot be fully
+   resolved by local tactical adjustments, or rebalances traffic after
+   short-term overload events have subsided.
+
+   A network may combine both modes of operation: tactical mechanisms
+   mitigate short-term overload events, while strategic processes run in
+   the background to correct persistent imbalance and restore traffic to
+   its optimal long-term placement.
+
+   All the overload alleviation approaches described in this document
+   can be categorized as tactical mechanisms.
+
+2.7.  Discussion of Transport-Level Congestion Control
 
    Congestion detection, reporting, control, and mitigation have been
    the subject of RFCs since the earliest days of the IETF.  In general,
@@ -303,7 +336,7 @@ Table of Contents
    to those that have been addressed previously (i.e., link overload is
    equivalent to congestion on that link).  The use cases (see
    Section 5) are somewhat similar, but the requirements, solutions, and
-   espescially the responsiveness (see Section 2.3) are different.
+   especially the responsiveness (see Section 2.3) are different.
 
 3.  Functional Model
 
@@ -318,11 +351,6 @@ Table of Contents
    Configuration:  The capacity of each link may be known a priori or
       configured at the link ends.  The overload and reversion
       thresholds need to be configured to the link ends.
-
-   Capacity-Aware Topology Database Construction:  The network topology
-      is supplemented by the capacities of all of the links.  This may
-      be distributed across the network in the TE-enhanced IGP or
-      collected to a centralized controller using management protocols.
 
    Measurement:  In order to determine the load on any link, the link
       ends measure the traffic over a period of time designed to dampen
@@ -339,9 +367,9 @@ Table of Contents
       be achieved by leveraging TE-enhanced IGPs, link affinities of
       Flex-Algo, or through reporting to a central controller.
 
-   Overload Trigger:  The overload condition is triggered when when the
-      load on a link crosses a configured threshold.  This may be an
-      absolute value or a percentage of the link capacity.
+   Overload Trigger:  The overload condition is triggered when the load
+      on a link crosses a configured threshold.  This may be an absolute
+      value or a percentage of the link capacity.
 
    Overload Notification:  Depending on where the overload alleviation
       is to be performed and where the overload condition is triggered,
@@ -415,7 +443,7 @@ Table of Contents
 
    Distributed Congestion Mitigation (DCM) described in
    [I-D.psenak-lsr-igp-dcm] is a distributed and integrated IGP
-   mechanism to mitigate link overlaod.  Its primary objective is to
+   mechanism to mitigate link overload.  Its primary objective is to
    dynamically offload traffic from local overloaded links onto less
    loaded alternate paths in Offloading Flex Algo (OFA) topologies.
 
@@ -444,10 +472,10 @@ Table of Contents
 
    Elastic Bandwidth aware Routing (EBR) specified in
    [I-D.czz-rtgwg-elastic-bandwidth-routing], is a distributed dynamic
-   mechanism to alleviate link overload that responds rapidly to
-   unexpectedly overloaded links in the network before centralized TE
-   completes global re-optimization.  Its core goal is to mitigate in a
-   timely way link overload that was triggered by unexpected reasons by
+   mechanism to alleviate link overload that responds to unexpectedly
+   overloaded links in the network before centralized TE completes
+   global re-optimization.  Its core goal is to mitigate in a timely way
+   link overload that was triggered by unexpected reasons by
    distributing traffic among the shortest paths and load-balancing
    alternate paths through Segment Routing Traffic Engineering (SR-TE)
    [RFC9256].
@@ -474,13 +502,13 @@ Table of Contents
 
    Tactical Traffic Engineering (TTE), described in [I-D.li-rtgwg-tte],
    is a distributed, reactive traffic engineering mechanism designed to
-   rapidly alleviate unexpected link overload.  TTE operates locally,
-   adjusting the forwarding of selected traffic flows in response to
-   loacl link utilization.  It is complementary to conventional
-   bandwidth engineering mechanisms, separating tactical mitigation from
-   strategic optimization to allow networks to react quickly to
-   unforeseen traffic demands without replacing their existing bandwidth
-   management architecture.
+   alleviate unexpected link overload.  TTE operates locally, adjusting
+   the forwarding of selected traffic flows in response to loacl link
+   utilization.  It is complementary to conventional bandwidth
+   engineering mechanisms, separating tactical mitigation from strategic
+   optimization to allow networks to react quickly to unforeseen traffic
+   demands without replacing their existing bandwidth management
+   architecture.
 
    When overload is anticipated or detected, TTE selectively distributes
    traffic across primary and alternate forwarding paths.  The alternate
@@ -552,12 +580,38 @@ Table of Contents
    reverts traffic back to native IGP forwarding to avoid persistent
    policy churn.
 
-   LCM relies on BGP-LS [RFC9552] or the active IGP to collect real-time
-   topology information.  PCEP [RFC5440] is required between the SR PCE
-   and PCC routers for installation and removal of PCE-initiated SR-TE
-   policies. gRPC or SNMP is used for statistics telemetry collection.
-   Headend routers must support PCE-initiated SR-TE policies with
-   autoroute steering and ECMP over multiple parallel SR-TE policies.
+   LCM relies on BGP-LS [RFC9552] or IGP to collect real-time topology
+   information.  PCEP [RFC5440] is required between the SR PCE and PCC
+   routers for installation and removal of PCE-initiated SR-TE policies.
+   gRPC or SNMP is used for statistics telemetry collection.  Headend
+   routers must support PCE-initiated SR-TE policies with autoroute
+   steering and ECMP over multiple parallel SR-TE policies.
+
+4.6.  Telemetry-Driven Stateful PCE Optimization
+
+   Telemetry-Driven Congestion Optimization (TDCO)
+   [I-D.stone-rtgwg-telemetry-optimization] is a solution in which a
+   centralized controller uses near-real-time per-tunnel demand and per-
+   interface traffic measurements to prevent and alleviate link overload
+   autonomously, without operator approval for individual steering
+   actions.  It applies to RSVP-TE LSPs or SR Policy tunnels that can be
+   changed by a controller.
+
+   When the measured load on a link exceeds the trigger threshold, and
+   this is sustained for a specific time, the controller calculates the
+   excess of the link load above the target threshold.  It then selects
+   TE tunnels based on the optimization policy, and re-routes only those
+   TE tunnels to alternate paths.  Alternate paths are computed with
+   each TE tunnel's full TE constraint set and with its optimization
+   objective.  Path computation is bandwidth-aware, the measured demand
+   of TE tunnels and loda of cnadidate links are awared.
+
+   TDCO collect topology and link capacity via BGP-LS [RFC9552] or IGP,
+   and near-real-time tunnel-level traffic demand from streaming
+   telemetry, IPFIX [RFC7011] flow collection or PCEP [RFC5440]
+   bandwidth-utilization reports.  The load on each link is collected
+   via streaming telemetry and the Unidirectional Utilized Bandwidth
+   carried in IGP/BGP-LS TE metric extensions.
 
 5.  Applicability to Different Scenarios
 
@@ -587,17 +641,17 @@ Table of Contents
    attractive for operators who want to avoid the configuration and
    state overhead of SR-TE policies on every headend.  The affinity
    advertisement may introduce additional control-plane activity, but it
-   can avoid using overloaded or high-loaded links for offloading to
-   avoid secondary congestion or aggravate congestion on other links.
+   avoids using already heavily loaded links for offloading, thereby
+   preventing secondary congestion from occurring as a result of the
+   offloading process.
 
    Key deployment considerations:
 
    *  Requires IGP-wide support for Flex-Algo and extended
       administrative groups.
 
-   *  The OFA topology is shared across participating routers; scaling
-      may be a concern if many distinct Flex-Algo typologies already
-      exist.
+   *  Requires extra Flex-algo and its SIDs to be provisioned and
+      advertised.
 
 5.2.  Scenario 2: Distributed Alleviation with SR-TE Capability
 
@@ -618,19 +672,54 @@ Table of Contents
    for OSPF) for bandwidth advertisement, meaning it can be deployed
    incrementally as IGP implementations support these extensions.  The
    bandwidth advertisement may introduce additional control-plane
-   activity, but it can avoid using overloaded links for offloading and
+   activity, but it avoids using overloaded links for offloading and
    distributes traffic based on available link bandwidth, thereby
-   preventing secondary congestion on other links.
+   preventing secondary congestion from occurring on other links.
 
    Key deployment considerations:
 
    *  SR-TE data plane capability is mandatory for steering offloaded
       traffic.
 
-   *  The accuracy of bandwidth information (depends on advertisement
-      frequency) and the pressure on the control plane are a trade-off.
+   *  The threshold for triggering bandwidth updates and minimal
+      advertisement interval need to be provisioned according to the
+      network conditions.
 
-5.3.  Scenario 3: Controller-Based Alleviation with Human Oversight
+5.3.  Scenario 3: Distributed Alleviation with Existing Alternate Paths
+      {sec-scenario-tte}
+
+   Characteristics: The network requires distributed mitigation of
+   unexpected link overload and has suitable alternate forwarding paths
+   available.  The network may use conventional IP routing, RSVP-TE, or
+   Segment Routing.
+
+   Applicable approach: Tactical Traffic Engineering (TTE) Section 4.3.
+
+   TTE is particularly applicable when existing loop-free alternate
+   paths and forwarding-plane capabilities can be leveraged to
+   redistribute selected traffic locally.  It provides a tactical
+   response to overload without requiring changes to the underlying
+   routing or traffic engineering architecture.  In RSVP-TE networks,
+   TTE complements existing bandwidth-engineering mechanisms, including
+   bandwidth reservations, admission control, Auto-Bandwidth, and CSPF-
+   based path selection.  It can provide localized overload relief while
+   these mechanisms perform bandwidth adjustments or global LSP
+   reoptimization.
+
+   Key deployment considerations:
+
+   *  Alternate paths must be suitable for carrying additional traffic.
+
+   *  Offloading must avoid creating secondary overload.
+
+   *  Forwarding-plane capabilities must support the required traffic
+      distribution, and appropriate hysteresis and reversion policies
+      are necessary to prevent instability.
+
+   *  Where RSVP-TE protection paths are reused, the impact on reserved
+      bandwidth and failure-protection capacity must also be considered.
+
+5.4.  Scenario 4: Controller-Based Alleviation with Human Oversight
 
    Characteristics: The network is managed by a central controller and
    the operator requires visibility, auditability, and control over any
@@ -658,50 +747,36 @@ Table of Contents
 
    *  Requires SR-TE policies and ECMP over multiple parallel policies.
 
-5.4.  Scenario 4: Distributed Alleviation with Existing Alternate Paths
-      {sec-scenario-tte}
+5.5.  Scenario 5: Autonomous Controller-Based Optimization{#sec-
+      scenario-TDCO}
 
-   Characteristics: The network requires rapid, distributed mitigation
-   of unexpected link overload and has suitable alternate forwarding
-   paths available.  The operator wishes to minimize the additional
-   control-plane activity, at the cost of higher risk of secondary
-   congestion, or plans to use other mechanisms to deal with the
-   secondary congestion.  The network may use conventional IP routing,
-   RSVP-TE, or Segment Routing.
+   Characteristics: A controller manages the network's tunnels (RSVP-TE
+   LSPs and/or SR Policies), and traffic demand is available from
+   streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP
+   reporting [I-D.gandhi-pce-pm].  The operator wants overload to be
+   alleviated automatically, without approving individual actions, while
+   keeping full TE constraint compliance and bandwidth awareness for re-
+   routed traffic.  Overload events may be transient or sustained.  The
+   operator prefers minimal, incremental adjustment to network-wide re-
+   optimization.
 
-   Applicable approach: Tactical Traffic Engineering (TTE) Section 4.3.
+   Applicable approach: Telemetry-Driven Congestion Optimization
+   Section 4.6.
 
-   TTE is particularly applicable when existing loop-free alternate
-   paths and forwarding-plane capabilities can be leveraged to
-   redistribute selected traffic locally.  It provides a tactical
-   response to overload without requiring changes to the underlying
-   routing or traffic engineering architecture.  It dose not require
-   additional control-plane activity, which reduces the deployment
-   burden on the devices.  This also makes TTE hard to promptly perceive
-   the link utilization of other links in the network, making it more
-   prone to secondary congestion compared to the approaches that
-   requires additional control-plane activity.
-
-   In RSVP-TE networks, TTE complements existing bandwidth-engineering
-   mechanisms, including bandwidth reservations, admission control,
-   Auto-Bandwidth, and CSPF-based path selection.  It can provide
-   localized overload relief while these mechanisms perform bandwidth
-   adjustments or global LSP reoptimization.
-
+   TDCO fits when the network deployment relies on a controller for
+   tunnel placement and most of the traffic is forwarded within tunnels.
    Key deployment considerations:
 
-   *  Alternate paths must be suitable for carrying additional traffic.
+   *  TDCO can only relieve overload by moving traffic that it controls
+      and is permitted by policy to move.
 
-   *  Offloading must avoid creating secondary overload.
+   *  Headends can change the path of a TE tunnel without disrupting its
+      traffic, for example by make-before-break.
 
-   *  Forwarding-plane capabilities must support the required traffic
-      distribution, and appropriate hysteresis and reversion policies
-      are necessary to prevent instability.
+   *  The demand of each controlled TE tunnel can be measured in near
+      real time, and the load of each link can be measured.
 
-   *  Where RSVP-TE protection paths are reused, the impact on reserved
-      bandwidth and failure-protection capacity must also be considered.
-
-5.5.  Summary
+5.6.  Summary
 
    +=========+===================+===========+========================+
    |Scenario | Primary Criterion |Recommended| Key Prerequisite       |
@@ -715,24 +790,32 @@ Table of Contents
    |         | TE available      |           | TE metrics (bandwidth  |
    |         |                   |           | related metrics)       |
    +---------+-------------------+-----------+------------------------+
-   |Scenario3| Controller-based, |LCM        | Controller + SR-TE     |
-   |         | human oversight   |           | policy support         |
-   |         | required          |           |                        |
-   +---------+-------------------+-----------+------------------------+
-   |Scenario4| Distributed       |TTE        | Existing bandwidth-    |
+   |Scenario3| Distributed       |TTE        | Existing bandwidth-    |
    |         | Alleviation with  |           | engineering and        |
    |         | Existing          |           | protection mechanisms  |
    |         | Alternate Paths   |           |                        |
    +---------+-------------------+-----------+------------------------+
+   |Scenario4| Controller-based, |LCM        | Controller + SR-TE     |
+   |         | human oversight   |           | policy support         |
+   |         | required          |           |                        |
+   +---------+-------------------+-----------+------------------------+
+   |Scenario5| Controller-based, |TDCO       | Controller + telemetry |
+   |         | autonomous        |           | or flow collection     |
+   +---------+-------------------+-----------+------------------------+
 
                                  Table 1
 
-   These scenarios are not mutually exclusive.  A network may deploy LCM
-   for policy-controlled offload while also relying on DCM or EBR for
-   autonomous distributed reaction to sudden events.  The choice of
-   approach should be guided by the operator's existing infrastructure,
-   operational model, and the specific characteristics of the overload
-   events that need to be mitigated.
+   These scenarios are not mutually exclusive, a network may deploy
+   controller-based approaches for congestion caused by TE traffic while
+   also relying on distributed approaches for congestion caused by BE
+   traffic.  In some deployments, multiple approaches' prerequisite may
+   be satisfied by one network.  When several mechanisms are technically
+   viable, operators can compare them using more evaluation criteria,
+   including but are not limited to: responsiveness, scope of action,
+   bandwidth awareness, compatibility, oscillation avoidance, secondary
+   congestion avoidance, and multi-point congestion.  These criteria
+   help identify which approach best matches the operator’s priorities
+   and risk tolerance.
 
 6.  Deployment and Implementation Experience
 
@@ -752,7 +835,7 @@ Table of Contents
    higher than the overload threshold, resulting in interruption of
    traffic flows.
 
-   A more complex attack may cause traffic be sent to an authorised
+   A more complex attack may cause traffic to be sent to an authorised
    network exit where it can be exfiltrated.  This attack requires a
    tunnel to be set up to that exit point, and then overload steering to
    be triggered so that traffic is placed on the tunnel.
@@ -803,6 +886,14 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-czz-rtgwg-
               elastic-bandwidth-routing-01>.
 
+   [I-D.gandhi-pce-pm]
+              Gandhi, R., Wen, B., Barth, C., Dhody, D., and A. Stone,
+              "PCEP Extensions for Performance Measurement for SR-TE and
+              MPLS-TE LSPs with Stateful PCE", Work in Progress,
+              Internet-Draft, draft-gandhi-pce-pm-18, 27 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-gandhi-pce-
+              pm-18>.
+
    [I-D.he-rtgwg-sr-ca]
               hexiaoming, X. and L. Deng, "Congestion Avoidance Using
               Segment Routing", Work in Progress, Internet-Draft, draft-
@@ -820,9 +911,16 @@ Table of Contents
    [I-D.psenak-lsr-igp-dcm]
               Psenak, P., Horn, J., Decraene, B., and G. Gryszata,
               "Distributed Congestion Mitigation", Work in Progress,
-              Internet-Draft, draft-psenak-lsr-igp-dcm-00, 6 May 2026,
-              <https://datatracker.ietf.org/doc/html/draft-psenak-lsr-
-              igp-dcm-00>.
+              Internet-Draft, draft-psenak-lsr-igp-dcm-01, 2 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-psenak-
+              lsr-igp-dcm-01>.
+
+   [I-D.stone-rtgwg-telemetry-optimization]
+              Stone, A., "Telemetry-Driven Congestion Optimization",
+              Work in Progress, Internet-Draft, draft-stone-rtgwg-
+              telemetry-optimization-00, 25 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-stone-rtgwg-
+              telemetry-optimization-00>.
 
    [ISO10589] International Organization for Standardization,
               "Intermediate system to Intermediate system intra-domain
@@ -876,6 +974,12 @@ Table of Contents
               DOI 10.17487/RFC5440, March 2009,
               <https://www.rfc-editor.org/rfc/rfc5440>.
 
+   [RFC7011]  Claise, B., Ed., Trammell, B., Ed., and P. Aitken,
+              "Specification of the IP Flow Information Export (IPFIX)
+              Protocol for the Exchange of Flow Information", STD 77,
+              RFC 7011, DOI 10.17487/RFC7011, September 2013,
+              <https://www.rfc-editor.org/rfc/rfc7011>.
+
    [RFC7471]  Giacalone, S., Ward, D., Drake, J., Atlas, A., and S.
               Previdi, "OSPF Traffic Engineering (TE) Metric
               Extensions", RFC 7471, DOI 10.17487/RFC7471, March 2015,
@@ -918,8 +1022,8 @@ Table of Contents
 
 Acknowledgments
 
-   The authors would like to thank Daniel King and Colby Barth for input
-   to this document.
+   The authors would like to thank Daniel King, Colby Barth and Andrew
+   Stone for input to this document.
 
 Authors' Addresses
 
