@@ -295,7 +295,7 @@ Key deployment considerations:
 
 - The threshold for triggering bandwidth updates and minimal advertisement interval need to be provisioned according to the network conditions.
 
-## Scenario 3: Distributed Alleviation with Existing Alternate Paths {sec-scenario-tte}
+## Scenario 3: Distributed Alleviation with Existing Alternate Paths {#sec-scenario-tte}
 
 Characteristics: The network requires distributed mitigation of unexpected link overload and has suitable alternate forwarding paths available. The network may use conventional IP routing, RSVP-TE, or Segment Routing.
 
@@ -327,7 +327,7 @@ Key deployment considerations:
 
 - Requires SR-TE policies and ECMP over multiple parallel policies.
 
-## Scenario 5: Autonomous Controller-Based Optimization{#sec-scenario-TDCO}
+## Scenario 5: Autonomous Controller-Based Optimization {#sec-scenario-TDCO}
 
 Characteristics: A controller manages the network's tunnels (RSVP-TE LSPs and/or SR Policies), and traffic demand is available from streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP reporting {{?I-D.gandhi-pce-pm}}. The operator wants overload to be alleviated automatically, without approving individual actions, while keeping full TE constraint compliance and bandwidth awareness for re-routed traffic. Overload events may be transient or sustained. The operator prefers minimal, incremental adjustment to network-wide re-optimization.
 
