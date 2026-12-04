@@ -24,17 +24,17 @@
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.4
+    wcwidth 0.9.6
 -->
 <link href="draft-li-rtgwg-overload-alleviation.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1054,7 +1054,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Zhang, et al.</td>
-<td class="center">Expires 5 June 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1067,12 +1067,12 @@ svg {
 <dd class="internet-draft">draft-li-rtgwg-overload-alleviation-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-02" class="published">2 December 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1131,7 +1131,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1233,13 +1233,13 @@ svg {
                 <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-scenario-2-distributed-alle" class="internal xref">Scenario 2: Distributed Alleviation with SR-TE Capability</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-scenario-3-distributed-alle" class="internal xref">Scenario 3: Distributed Alleviation with Existing Alternate Paths {sec-scenario-tte}</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-scenario-3-distributed-alle" class="internal xref">Scenario 3: Distributed Alleviation with Existing Alternate Paths</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
                 <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-scenario-4-controller-based" class="internal xref">Scenario 4: Controller-Based Alleviation with Human Oversight</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
-                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-scenario-5-autonomous-contr" class="internal xref">Scenario 5: Autonomous Controller-Based Optimization{#sec-scenario-TDCO}</a></p>
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-scenario-5-autonomous-contr" class="internal xref">Scenario 5: Autonomous Controller-Based Optimization</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
                 <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-summary" class="internal xref">Summary</a></p>
@@ -1594,10 +1594,10 @@ They can rapidly bring an overloaded link back within acceptable utilization lim
         </ul>
 </section>
 </div>
-<div id="scenario-3-distributed-alleviation-with-existing-alternate-paths-sec-scenario-tte">
+<div id="sec-scenario-tte">
 <section id="section-5.3">
         <h3 id="name-scenario-3-distributed-alle">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-scenario-3-distributed-alle" class="section-name selfRef">Scenario 3: Distributed Alleviation with Existing Alternate Paths {sec-scenario-tte}</a>
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-scenario-3-distributed-alle" class="section-name selfRef">Scenario 3: Distributed Alleviation with Existing Alternate Paths</a>
         </h3>
 <p id="section-5.3-1">Characteristics: The network requires distributed mitigation of unexpected link overload and has suitable alternate forwarding paths available. The network may use conventional IP routing, RSVP-TE, or Segment Routing.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <p id="section-5.3-2">Applicable approach: Tactical Traffic Engineering (TTE) <a href="#sec-approach-TTE" class="auto internal xref">Section 4.3</a>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
@@ -1638,10 +1638,10 @@ They can rapidly bring an overloaded link back within acceptable utilization lim
         </ul>
 </section>
 </div>
-<div id="scenario-5-autonomous-controller-based-optimizationsec-scenario-tdco">
+<div id="sec-scenario-TDCO">
 <section id="section-5.5">
         <h3 id="name-scenario-5-autonomous-contr">
-<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-scenario-5-autonomous-contr" class="section-name selfRef">Scenario 5: Autonomous Controller-Based Optimization{#sec-scenario-TDCO}</a>
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-scenario-5-autonomous-contr" class="section-name selfRef">Scenario 5: Autonomous Controller-Based Optimization</a>
         </h3>
 <p id="section-5.5-1">Characteristics: A controller manages the network's tunnels (RSVP-TE LSPs and/or SR Policies), and traffic demand is available from streaming telemetry (e.g., gRPC telemetry), flow collection, or PCEP reporting <span>[<a href="#I-D.gandhi-pce-pm" class="cite xref">I-D.gandhi-pce-pm</a>]</span>. The operator wants overload to be alleviated automatically, without approving individual actions, while keeping full TE constraint compliance and bandwidth awareness for re-routed traffic. Overload events may be transient or sustained. The operator prefers minimal, incremental adjustment to network-wide re-optimization.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
 <p id="section-5.5-2">Applicable approach: Telemetry-Driven Congestion Optimization <a href="#sec-approach-TDCO" class="auto internal xref">Section 4.6</a>.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
@@ -1791,7 +1791,7 @@ Key deployment considerations:<a href="#section-5.5-3" class="pilcrow">¶</a></p
 <dd class="break"></dd>
 <dt id="I-D.li-rtgwg-tte">[I-D.li-rtgwg-tte]</dt>
       <dd>
-<span class="refAuthor">Barth, C.</span>, <span class="refAuthor">Li, T.</span>, <span class="refAuthor">Smith, A.</span>, <span class="refAuthor">Wen, B.</span>, and <span class="refAuthor">L. Jalil</span>, <span class="refTitle">"Tactical Traffic Engineering (TTE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-li-rtgwg-tte-02</span>, <time datetime="2024-12-03" class="refDate">3 December 2024</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-li-rtgwg-tte-02">https://datatracker.ietf.org/doc/html/draft-li-rtgwg-tte-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Barth, C.</span>, <span class="refAuthor">Li, T.</span>, <span class="refAuthor">Smith, A.</span>, <span class="refAuthor">Wen, B.</span>, and <span class="refAuthor">L. Jalil</span>, <span class="refTitle">"Tactical Traffic Engineering (TTE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-li-rtgwg-tte-03</span>, <time datetime="2026-12-03" class="refDate">3 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-li-rtgwg-tte-03">https://datatracker.ietf.org/doc/html/draft-li-rtgwg-tte-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.psenak-lsr-igp-dcm">[I-D.psenak-lsr-igp-dcm]</dt>
       <dd>

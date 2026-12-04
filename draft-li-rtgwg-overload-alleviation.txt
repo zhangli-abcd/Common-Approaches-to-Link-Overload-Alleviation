@@ -5,10 +5,10 @@
 Routing Area Working Group                                      L. Zhang
 Internet-Draft                                                    Huawei
 Intended status: Informational                                 A. Farrel
-Expires: 5 June 2027                                  Old Dog Consulting
+Expires: 7 June 2027                                  Old Dog Consulting
                                                                P. Psenak
                                                            Cisco Systems
-                                                         2 December 2026
+                                                         4 December 2026
 
 
              Common Approaches to Link Overload Alleviation
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -105,11 +105,10 @@ Table of Contents
      5.1.  Scenario 1: Distributed Alleviation with Flex-Algo Support
      5.2.  Scenario 2: Distributed Alleviation with SR-TE Capability
      5.3.  Scenario 3: Distributed Alleviation with Existing Alternate
-           Paths {sec-scenario-tte}
+           Paths
      5.4.  Scenario 4: Controller-Based Alleviation with Human
            Oversight
-     5.5.  Scenario 5: Autonomous Controller-Based
-           Optimization{#sec-scenario-TDCO}
+     5.5.  Scenario 5: Autonomous Controller-Based Optimization
      5.6.  Summary
    6.  Deployment and Implementation Experience
    7.  Security Considerations
@@ -686,7 +685,6 @@ Table of Contents
       network conditions.
 
 5.3.  Scenario 3: Distributed Alleviation with Existing Alternate Paths
-      {sec-scenario-tte}
 
    Characteristics: The network requires distributed mitigation of
    unexpected link overload and has suitable alternate forwarding paths
@@ -747,8 +745,7 @@ Table of Contents
 
    *  Requires SR-TE policies and ECMP over multiple parallel policies.
 
-5.5.  Scenario 5: Autonomous Controller-Based Optimization{#sec-
-      scenario-TDCO}
+5.5.  Scenario 5: Autonomous Controller-Based Optimization
 
    Characteristics: A controller manages the network's tunnels (RSVP-TE
    LSPs and/or SR Policies), and traffic demand is available from
@@ -904,9 +901,9 @@ Table of Contents
    [I-D.li-rtgwg-tte]
               Barth, C., Li, T., Smith, A., Wen, B., and L. Jalil,
               "Tactical Traffic Engineering (TTE)", Work in Progress,
-              Internet-Draft, draft-li-rtgwg-tte-02, 3 December 2024,
+              Internet-Draft, draft-li-rtgwg-tte-03, 3 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-li-rtgwg-tte-
-              02>.
+              03>.
 
    [I-D.psenak-lsr-igp-dcm]
               Psenak, P., Horn, J., Decraene, B., and G. Gryszata,
