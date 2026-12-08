@@ -255,7 +255,7 @@ LCM operates as a closed-loop controller-driven workflow. Crosswork Data Gateway
 
 LCM relies on BGP-LS {{?RFC9552}} or IGP to collect real-time topology information. PCEP {{?RFC5440}} is required between the SR PCE and PCC routers for installation and removal of PCE-initiated SR-TE policies. gRPC or SNMP is used for statistics telemetry collection. Headend routers must support PCE-initiated SR-TE policies with autoroute steering and ECMP over multiple parallel SR-TE policies.
 
-## Telemetry-Driven Stateful PCE Optimization {#sec-approach-TDCO}
+## Telemetry-Driven Congestion Optimization {#sec-approach-TDCO}
 
 Telemetry-Driven Congestion Optimization (TDCO) {{?I-D.stone-rtgwg-telemetry-optimization}} is a solution in which a centralized controller uses near-real-time per-tunnel demand and per-interface traffic measurements to prevent and alleviate link overload autonomously, without operator approval for individual steering actions. It applies to RSVP-TE LSPs or SR Policy tunnels that can be changed by a controller.
 
