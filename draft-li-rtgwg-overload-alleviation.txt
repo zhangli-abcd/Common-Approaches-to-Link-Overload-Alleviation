@@ -5,10 +5,10 @@
 Routing Area Working Group                                      L. Zhang
 Internet-Draft                                                    Huawei
 Intended status: Informational                                 A. Farrel
-Expires: 7 June 2027                                  Old Dog Consulting
+Expires: 12 June 2027                                 Old Dog Consulting
                                                                P. Psenak
                                                            Cisco Systems
-                                                         4 December 2026
+                                                         9 December 2026
 
 
              Common Approaches to Link Overload Alleviation
@@ -64,7 +64,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -100,7 +100,7 @@ Table of Contents
      4.3.  Tactical Traffic Engineering
      4.4.  Congestion Avoidance using Segment Routing
      4.5.  Local Congestion Management
-     4.6.  Telemetry-Driven Stateful PCE Optimization
+     4.6.  Telemetry-Driven Congestion Optimization
    5.  Applicability to Different Scenarios
      5.1.  Scenario 1: Distributed Alleviation with Flex-Algo Support
      5.2.  Scenario 2: Distributed Alleviation with SR-TE Capability
@@ -586,7 +586,7 @@ Table of Contents
    routers must support PCE-initiated SR-TE policies with autoroute
    steering and ECMP over multiple parallel SR-TE policies.
 
-4.6.  Telemetry-Driven Stateful PCE Optimization
+4.6.  Telemetry-Driven Congestion Optimization
 
    Telemetry-Driven Congestion Optimization (TDCO)
    [I-D.stone-rtgwg-telemetry-optimization] is a solution in which a
@@ -879,9 +879,9 @@ Table of Contents
               Cheng, W., KaZhang, Zhang, L., Contreras, L. M., and J.
               Dong, "Elastic Bandwidth-aware Routing Framework", Work in
               Progress, Internet-Draft, draft-czz-rtgwg-elastic-
-              bandwidth-routing-01, 27 October 2026,
+              bandwidth-routing-02, 3 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-czz-rtgwg-
-              elastic-bandwidth-routing-01>.
+              elastic-bandwidth-routing-02>.
 
    [I-D.gandhi-pce-pm]
               Gandhi, R., Wen, B., Barth, C., Dhody, D., and A. Stone,
