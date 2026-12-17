@@ -554,13 +554,6 @@ Table of Contents
       -  Distributed Bandwidth Management in RSVP-TE
          ([I-D.smjh-teas-dist-bw-mgmt-arch]).
 
-   TTE builds upon existing loop-free backup path computation
-   capabilities such as LFA, TI-LFA, RSVP-TE FRR, and PCE.  Forwarding
-   planes must support FIB/LFIB modification for dynamic path
-   adjustment.  Deployment of TTE must account for the potential for
-   secondary overload on alternate paths, particularly when reusing
-   protection resources.
-
 4.4.  Congestion Avoidance using Segment Routing
 
    While many approaches to overload alleviation may make use of Segment
@@ -650,13 +643,6 @@ Table of Contents
    objective.  Path computation is bandwidth-aware, the measured demand
    of TE tunnels and loda of cnadidate links are awared.
 
-   TDCO collect topology and link capacity via BGP-LS [RFC9552] or IGP,
-   and near-real-time tunnel-level traffic demand from streaming
-   telemetry, IPFIX [RFC7011] flow collection or PCEP [RFC5440]
-   bandwidth-utilization reports.  The load on each link is collected
-   via streaming telemetry and the Unidirectional Utilized Bandwidth
-   carried in IGP/BGP-LS TE metric extensions.
-
    Dependent Protocols and Features:
 
    *  Data Plane:
@@ -685,11 +671,13 @@ Table of Contents
 
          o  BGP-LS for SR Policy ([RFC9857]).
 
-      -  In networks with NETCONF/YANG: - NETCONF and YANG ([RFC6241]
-         and [RFC7950]).
+      -  In networks with NETCONF/YANG:
 
-   *  TE tunnel measurement: - Streaming telemetry, for example gNMI
-      over gRPC([GNMI]).
+         - NETCONF and YANG ({{RFC6241}} and {{RFC7950}}).
+
+   *  TE tunnel measurement:
+
+        - Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
 
       -  or IPFIX ([RFC7011]).
 
@@ -1081,11 +1069,6 @@ Table of Contents
    [RFC5340]  Coltun, R., Ferguson, D., Moy, J., and A. Lindem, "OSPF
               for IPv6", RFC 5340, DOI 10.17487/RFC5340, July 2008,
               <https://www.rfc-editor.org/rfc/rfc5340>.
-
-   [RFC5440]  Vasseur, JP., Ed. and JL. Le Roux, Ed., "Path Computation
-              Element (PCE) Communication Protocol (PCEP)", RFC 5440,
-              DOI 10.17487/RFC5440, March 2009,
-              <https://www.rfc-editor.org/rfc/rfc5440>.
 
    [RFC5712]  Meyer, M., Ed. and JP. Vasseur, Ed., "MPLS Traffic
               Engineering Soft Preemption", RFC 5712,
