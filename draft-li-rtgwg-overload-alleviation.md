@@ -243,7 +243,7 @@ In EBR, each router monitors local link bandwidth usage and advertises available
 Dependent Protocols and Features:
 
 - IGP TE metric extensions ({{?RFC8570}} or {{?RFC7471}}).
-- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Tactical Traffic Engineering {#sec-approach-TTE}
@@ -257,12 +257,12 @@ When utilization returns to acceptable levels, or when longer-term traffic engin
 Dependent Protocols and Features:
 
 - When deployed in SR networks:
-  - Loop-free backup path computation (TI-LFA{{?RFC9855}}).
-  - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
+  - Loop-free backup path computation (TI-LFA {{?RFC9855}}).
+  - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 - When deployed in RSVP-TE
-  - Loop-free backup path computation (RSVP-FRR {{RFC4090}}).
+  - Loop-free backup path computation (RSVP-FRR {{?RFC4090}}).
   - Notification mechanisms in RSVP-TE ({{?RFC5712}} or {{?I-D.beeram-teas-rsvp-resource-notifications}}).
   - Distributed Bandwidth Management in RSVP-TE ({{?I-D.smjh-teas-dist-bw-mgmt-arch}}).
 
@@ -279,7 +279,7 @@ This approach requires no new protocol extensions, and switches traffic based on
 Dependent Protocols and Features:
 
 - TL-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
-- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Local Congestion Management {#sec-approach-LCM}
@@ -290,7 +290,7 @@ LCM operates as a closed-loop controller-driven workflow. Crosswork Data Gateway
 
 Dependent Protocols and Features:
 
-- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
 - Segment Routing Policy ({{?RFC9256}}).
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 - BGP-LS ({{?RFC9552}}).
