@@ -257,16 +257,20 @@ When utilization returns to acceptable levels, or when longer-term traffic engin
 Dependent Protocols and Features:
 
 - When deployed in SR networks:
+
   - Loop-free backup path computation (TI-LFA {{?RFC9855}}).
+
   - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
+
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 - When deployed in RSVP-TE
-  - Loop-free backup path computation (RSVP-FRR {{?RFC4090}}).
-  - Notification mechanisms in RSVP-TE ({{?RFC5712}} or {{?I-D.beeram-teas-rsvp-resource-notifications}}).
-  - Distributed Bandwidth Management in RSVP-TE ({{?I-D.smjh-teas-dist-bw-mgmt-arch}}).
 
-TTE builds upon existing loop-free backup path computation capabilities such as LFA, TI-LFA, RSVP-TE FRR, and PCE. Forwarding planes must support FIB/LFIB modification for dynamic path adjustment. Deployment of TTE must account for the potential for secondary overload on alternate paths, particularly when reusing protection resources.
+  - Loop-free backup path computation (RSVP-FRR {{?RFC4090}}).
+
+  - Notification mechanisms in RSVP-TE ({{?RFC5712}} or {{?I-D.beeram-teas-rsvp-resource-notifications}}).
+
+  - Distributed Bandwidth Management in RSVP-TE ({{?I-D.smjh-teas-dist-bw-mgmt-arch}}).
 
 ## Congestion Avoidance using Segment Routing {#sec-CA-SR}
 
@@ -279,7 +283,9 @@ This approach requires no new protocol extensions, and switches traffic based on
 Dependent Protocols and Features:
 
 - TL-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
+
 - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
+
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Local Congestion Management {#sec-approach-LCM}
@@ -291,10 +297,15 @@ LCM operates as a closed-loop controller-driven workflow. Crosswork Data Gateway
 Dependent Protocols and Features:
 
 - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
+
 - Segment Routing Policy ({{?RFC9256}}).
+
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+
 - BGP-LS ({{?RFC9552}}).
+
 - PCEP Extensions for PCE-Initiated LSP Setup ({{?RFC8281}}).
+
 - PCEP Extensions for Segment Routing ({{?RFC9603}} or {{?RFC8664}}).
 
 ## Telemetry-Driven Congestion Optimization {#sec-approach-TDCO}
@@ -303,28 +314,42 @@ Telemetry-Driven Congestion Optimization (TDCO) {{?I-D.stone-rtgwg-telemetry-opt
 
 When the measured load on a link exceeds the trigger threshold, and this is sustained for a specific time, the controller calculates the excess of the link load above the target threshold. It then selects TE tunnels based on the optimization policy, and re-routes only those TE tunnels to alternate paths. Alternate paths are computed with each TE tunnel's full TE constraint set and with its optimization objective. Path computation is bandwidth-aware, the measured demand of TE tunnels and loda of cnadidate links are awared.
 
-TDCO collect topology and link capacity via BGP-LS {{?RFC9552}} or IGP, and near-real-time tunnel-level traffic demand from streaming telemetry, IPFIX {{?RFC7011}} flow collection or PCEP {{?RFC5440}} bandwidth-utilization reports. The load on each link is collected via streaming telemetry and the Unidirectional Utilized Bandwidth carried in IGP/BGP-LS TE metric extensions.
-
 Dependent Protocols and Features:
 
 - Data Plane:
+
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+
   - RSVP-TE ({{?RFC3209}}).
 
 - Control Plane:
+
   - IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth ({{?RFC7471}} or {{?RFC8570}} or {{?RFC8571}}).
+
   - IGP and BGP-LS extensions for Unreserved Bandwidth ({{?RFC3630}} or {{?RFC5305}} or {{?RFC9552}}).
+
   - In networks with PCEP:
+
     - Stateful PCE ({{?RFC8231}} and {{?RFC8281}}).
+  
     - PCEP for SR ({{?RFC8664}} or {{?RFC9603}}).
+
   - In networks with BGP:
+
     - BGP for SR Policy ({{?RFC9830}}).
+  
     - BGP-LS for SR Policy ({{?RFC9857}}).
+
   - In networks with NETCONF/YANG:
+
 	- NETCONF and YANG ({{?RFC6241}} and {{?RFC7950}}).
+
 - TE tunnel measurement:
+
 	- Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
+
     - or IPFIX ({{?RFC7011}}).
+
     - or PCEP performance metrics ({{?I-D.gandhi-pce-pm}}).
 
 # Applicability to Different Scenarios {#sec-applicability}
