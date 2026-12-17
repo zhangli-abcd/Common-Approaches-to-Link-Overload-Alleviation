@@ -331,13 +331,13 @@ Dependent Protocols and Features:
   - In networks with PCEP:
 
     - Stateful PCE ({{?RFC8231}} and {{?RFC8281}}).
-  
+
     - PCEP for SR ({{?RFC8664}} or {{?RFC9603}}).
 
   - In networks with BGP:
 
     - BGP for SR Policy ({{?RFC9830}}).
-  
+
     - BGP-LS for SR Policy ({{?RFC9857}}).
 
   - In networks with NETCONF/YANG:
