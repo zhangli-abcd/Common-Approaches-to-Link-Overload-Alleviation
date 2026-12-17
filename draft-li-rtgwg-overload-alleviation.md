@@ -231,8 +231,8 @@ In DCM, each router continuously monitors local link utilization. When link util
 
 Dependent Protocols and Features:
 
-- IGP link administrative groups ({{?RFC8919}} or {{?RFC8920}}). 
-- IGP Flexible Algorithm ({{?RFC9350}}). 
+- IGP link administrative groups ({{?RFC8919}} or {{?RFC8920}}).
+- IGP Flexible Algorithm ({{?RFC9350}}).
 
 ## Elastic Bandwidth-aware Routing {#sec-approach-EBR}
 
@@ -242,8 +242,8 @@ In EBR, each router monitors local link bandwidth usage and advertises available
 
 Dependent Protocols and Features:
 
-- IGP TE metric extensions ({{?RFC8570}} or {{?RFC7471}})
-- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+- IGP TE metric extensions ({{?RFC8570}} or {{?RFC7471}}).
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Tactical Traffic Engineering {#sec-approach-TTE}
@@ -257,8 +257,8 @@ When utilization returns to acceptable levels, or when longer-term traffic engin
 Dependent Protocols and Features:
 
 - When deployed in SR networks:
-  - Loop-free backup path computation (TI-LFA{{?RFC9855}})
-  - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+  - Loop-free backup path computation (TI-LFA{{?RFC9855}}).
+  - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 - When deployed in RSVP-TE
@@ -279,7 +279,7 @@ This approach requires no new protocol extensions, and switches traffic based on
 Dependent Protocols and Features:
 
 - TL-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
-- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Local Congestion Management {#sec-approach-LCM}
@@ -295,7 +295,7 @@ Dependent Protocols and Features:
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 - BGP-LS ({{?RFC9552}}).
 - PCEP Extensions for PCE-Initiated LSP Setup ({{?RFC8281}}).
-- PCEP Extensions for Segment Routing ({{?RFC9603}} or {{?RFC8664}})
+- PCEP Extensions for Segment Routing ({{?RFC9603}} or {{?RFC8664}}).
 
 ## Telemetry-Driven Congestion Optimization {#sec-approach-TDCO}
 
@@ -311,7 +311,7 @@ Dependent Protocols and Features:
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
   - RSVP-TE ({{?RFC3209}}).
 
-- Control Plane：
+- Control Plane:
   - IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth ({{?RFC7471}} or {{?RFC8570}} or {{?RFC8571}}).
   - IGP and BGP-LS extensions for Unreserved Bandwidth ({{?RFC3630}} or {{?RFC5305}} or {{?RFC9552}}).
   - In networks with PCEP:
@@ -323,7 +323,7 @@ Dependent Protocols and Features:
   - In networks with NETCONF/YANG:
 	- NETCONF and YANG ({{?RFC6241}} and {{?RFC7950}}).
 - TE tunnel measurement:
-	- Streaming telemetry, for example gNMI over gRPC({{GNMI}})
+	- Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
     - or IPFIX ({{?RFC7011}}).
     - or PCEP performance metrics ({{?I-D.gandhi-pce-pm}}).
 
