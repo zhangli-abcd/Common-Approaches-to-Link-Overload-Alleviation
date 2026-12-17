@@ -48,6 +48,12 @@ author:
   org: Cisco Systems
   email: ppsenak@cisco.com
 
+-
+  ins: B. Decraene
+  name: Bruno Decraene
+  org: Orange
+  email: bruno.decraene@orange.com
+
 informative:
 
   ISO10589:
@@ -63,6 +69,10 @@ informative:
     date: 2021
     author:
       - org: "Cisco Systems Inc."
+
+  GNMI:
+    title:OpenConfig, "gRPC Network Management Interface (gNMI)", <https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md>
+    data: 2023
 
 --- abstract
 
@@ -219,7 +229,10 @@ Distributed Congestion Mitigation (DCM) described in {{?I-D.psenak-lsr-igp-dcm}}
 
 In DCM, each router continuously monitors local link utilization. When link utilization exceeds the configured "Congestion Threshold", the router advertises "Congestion Affinity" via IGP link attributes, which causes the overloaded link to be excluded from a dedicated OFA topology. Additionally, the router also performs traffic offloading to divert the traffic onto the shortest path that avoids any overloaded links. A separate IGP link attribute, "High Utilization Affinity" signals routers participating in the IGP to stop sending new offloaded traffic to the link without impacting existing offloaded traffic. DCM leverages Unequal Cost Multipath (UCMP) to divert traffic from the primary to the offload path (i.e., to offload traffic) in progressively periodic iterations. When link utilization on the overloaded link falls below a configured "Restore Threshold", traffic is gradually moved back (reverted) to the original primary path.
 
-DCM depends on IGP (IS-IS or OSPF) for affinity advertisement, and IGP Flexible Algorithm ({{?RFC9350}}) to construct the OFA topology. Participating nodes must implement threshold based link state signaling and obey IGP LSP/LSA update throttling rules.
+Dependent Protocols and Features:
+
+- IGP link administrative groups ({{?RFC8919}} or {{?RFC8920}}). 
+- IGP Flexible Algorithm ({{?RFC9350}}). 
 
 ## Elastic Bandwidth-aware Routing {#sec-approach-EBR}
 
@@ -227,7 +240,11 @@ Elastic Bandwidth aware Routing (EBR) specified in {{?I-D.czz-rtgwg-elastic-band
 
 In EBR, each router monitors local link bandwidth usage and advertises available bandwidth and utilization metrics via extensions to IGP-TE when specific conditions and thresholds are met. Then, each router pre-computes loop-free, preferably disjoint, load-balancing alternate paths for each destination. When the link utilization exceeds the configured "Congestion Threshold", the router uses UCMP to divert specific flows to alternate paths. The diverted traffic is encapsulated using an SR-TE strict path for loop-free forwarding. Path weights are derived from the bottleneck link on each alternate path. Traffic fallback (reversion) is performed when bandwidth utilization on the originally overloaded link drops below a dynamic "Restore Threshold" to restore flows to primary paths.
 
-EBR depends on IGP (IS-IS or OSPF) with existing TE metric extensions ({{?RFC8570}} for IS-IS, {{?RFC7471}} for OSPF) for bandwidth information dissemination. SR-TE data plane capability is mandatory for steering offloaded traffic.
+Dependent Protocols and Features:
+
+- IGP TE metric extensions ({{?RFC8570}} or {{?RFC7471}})
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+- Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
 ## Tactical Traffic Engineering {#sec-approach-TTE}
 
@@ -236,6 +253,18 @@ Tactical Traffic Engineering (TTE), described in {{?I-D.li-rtgwg-tte}}, is a dis
 When overload is anticipated or detected, TTE selectively distributes traffic across primary and alternate forwarding paths. The alternate paths may be derived from existing protection mechanisms, including Loop-Free Alternates (LFA) {{?RFC5286}}, Topology Independent Loop-Free Alternates (TI-LFA) {{?RFC9855}}, RSVP-TE Fast Reroute {{?RFC4090}}, or paths computed by a Path Computation Element (PCE) {{?RFC4655}}. TTE activates these alternatives through modifications to Forwarding Information Base (FIB) or MPLS Label Forwarding Information Base (LFIB) entries, allowing traffic to be redistributed without requiring network-wide routing convergence or global traffic engineering reoptimization.
 
 When utilization returns to acceptable levels, or when longer-term traffic engineering optimization has corrected the overload condition, TTE can deactivate the alternate paths and restore normal forwarding.
+
+Dependent Protocols and Features:
+
+- When deployed in SR networks:
+  - Loop-free backup path computation (TI-LFA{{?RFC9855}})
+  - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+  - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+
+- When deployed in RSVP-TE
+  - Loop-free backup path computation (RSVP-FRR {{RFC4090}}).
+  - Notification mechanisms in RSVP-TE ({{?RFC5712}} or {{?I-D.beeram-teas-rsvp-resource-notifications}}).
+  - Distributed Bandwidth Management in RSVP-TE ({{?I-D.smjh-teas-dist-bw-mgmt-arch}}).
 
 TTE builds upon existing loop-free backup path computation capabilities such as LFA, TI-LFA, RSVP-TE FRR, and PCE. Forwarding planes must support FIB/LFIB modification for dynamic path adjustment. Deployment of TTE must account for the potential for secondary overload on alternate paths, particularly when reusing protection resources.
 
@@ -247,13 +276,26 @@ Based on the concept of Topology Independent Loop-Free Alternate (TI-LFA) Fast R
 
 This approach requires no new protocol extensions, and switches traffic based on its destination address so that it is possible that large amounts of traffic are steered away from an overloaded link in one action. As with normal FRR procedures, this mechanism is applicable both to immediate adjacency overload and to remote adjacency overload.
 
+Dependent Protocols and Features:
+
+- TL-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}})
+- Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+
 ## Local Congestion Management {#sec-approach-LCM}
 
 Local Congestion Mitigation (LCM) specified in {{LCM}} is a controller-based tactical solution to mitigate link overload, designed to handle short-lived transient link overload while complementing capacity planning. LCM mitigates link overload by diverting the minimal necessary amount of traffic away from the overloaded interface to bring it out of overload state. LCM acts as a tactical complement to capacity planning and network engineering. It supports monitor-only and human-in-the-loop workflows for operational safety.
 
 LCM operates as a closed-loop controller-driven workflow. Crosswork Data Gateway (CDG) collects interface-level statistics from network elements. The controller maintains real-time network state and detects when a link is overloaded when measured utilization exceeds user configured thresholds. It computes how much optimizable traffic volume needs to be offloaded to relieve the link overload. A Segment Routing Path Computation Element (SR PCE) calculates suitable alternate paths and deploys temporary tactical SR-TE policies on headend nodes. ECMP splits traffic across multiple parallel tactical SR-TE policies to achieve the target offloaded volume. After the link has become less loaded and once hold-margin conditions are satisfied, the controller removes temporary tactical policies and reverts traffic back to native IGP forwarding to avoid persistent policy churn.
 
-LCM relies on BGP-LS {{?RFC9552}} or IGP to collect real-time topology information. PCEP {{?RFC5440}} is required between the SR PCE and PCC routers for installation and removal of PCE-initiated SR-TE policies. gRPC or SNMP is used for statistics telemetry collection. Headend routers must support PCE-initiated SR-TE policies with autoroute steering and ECMP over multiple parallel SR-TE policies.
+Dependent Protocols and Features:
+
+- Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{RFC8667}}).
+- Segment Routing Policy ({{?RFC9256}}).
+- Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+- BGP-LS ({{?RFC9552}}).
+- PCEP Extensions for PCE-Initiated LSP Setup ({{?RFC8281}}).
+- PCEP Extensions for Segment Routing ({{?RFC9603}} or {{?RFC8664}})
 
 ## Telemetry-Driven Congestion Optimization {#sec-approach-TDCO}
 
@@ -262,6 +304,28 @@ Telemetry-Driven Congestion Optimization (TDCO) {{?I-D.stone-rtgwg-telemetry-opt
 When the measured load on a link exceeds the trigger threshold, and this is sustained for a specific time, the controller calculates the excess of the link load above the target threshold. It then selects TE tunnels based on the optimization policy, and re-routes only those TE tunnels to alternate paths. Alternate paths are computed with each TE tunnel's full TE constraint set and with its optimization objective. Path computation is bandwidth-aware, the measured demand of TE tunnels and loda of cnadidate links are awared.
 
 TDCO collect topology and link capacity via BGP-LS {{?RFC9552}} or IGP, and near-real-time tunnel-level traffic demand from streaming telemetry, IPFIX {{?RFC7011}} flow collection or PCEP {{?RFC5440}} bandwidth-utilization reports. The load on each link is collected via streaming telemetry and the Unidirectional Utilized Bandwidth carried in IGP/BGP-LS TE metric extensions.
+
+Dependent Protocols and Features:
+
+- Data Plane:
+  - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+  - RSVP-TE ({{?RFC3209}}).
+
+- Control Plane：
+  - IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth ({{?RFC7471}} or {{?RFC8570}} or {{?RFC8571}}).
+  - IGP and BGP-LS extensions for Unreserved Bandwidth ({{?RFC3630}} or {{?RFC5305}} or {{?RFC9552}}).
+  - In networks with PCEP:
+    - Stateful PCE ({{?RFC8231}} and {{?RFC8281}}).
+    - PCEP for SR ({{?RFC8664}} or {{?RFC9603}}).
+  - In networks with BGP:
+    - BGP for SR Policy ({{?RFC9830}}).
+    - BGP-LS for SR Policy ({{?RFC9857}}).
+  - In networks with NETCONF/YANG:
+	- NETCONF and YANG ({{?RFC6241}} and {{?RFC7950}}).
+- TE tunnel measurement:
+	- Streaming telemetry, for example gNMI over gRPC({{GNMI}})
+    - or IPFIX ({{?RFC7011}}).
+    - or PCEP performance metrics ({{?I-D.gandhi-pce-pm}}).
 
 # Applicability to Different Scenarios {#sec-applicability}
 
