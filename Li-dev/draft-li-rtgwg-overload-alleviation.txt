@@ -8,6 +8,8 @@ Intended status: Informational                                 A. Farrel
 Expires: 20 June 2027                                 Old Dog Consulting
                                                                P. Psenak
                                                            Cisco Systems
+                                                             B. Decraene
+                                                                  Orange
                                                         17 December 2026
 
 
@@ -462,10 +464,11 @@ Table of Contents
    traffic is gradually moved back (reverted) to the original primary
    path.
 
-   DCM depends on IGP (IS-IS or OSPF) for affinity advertisement, and
-   IGP Flexible Algorithm ([RFC9350]) to construct the OFA topology.
-   Participating nodes must implement threshold based link state
-   signaling and obey IGP LSP/LSA update throttling rules.
+   Dependent Protocols and Features:
+
+   *  IGP link administrative groups ([RFC8919] or [RFC8920]).
+
+   *  IGP Flexible Algorithm ([RFC9350]).
 
 4.2.  Elastic Bandwidth-aware Routing
 
@@ -492,10 +495,14 @@ Table of Contents
    bandwidth utilization on the originally overloaded link drops below a
    dynamic "Restore Threshold" to restore flows to primary paths.
 
-   EBR depends on IGP (IS-IS or OSPF) with existing TE metric extensions
-   ([RFC8570] for IS-IS, [RFC7471] for OSPF) for bandwidth information
-   dissemination.  SR-TE data plane capability is mandatory for steering
-   offloaded traffic.
+   Dependent Protocols and Features:
+
+   *  IGP TE metric extensions ([RFC8570] or [RFC7471]).
+
+   *  Segment Routing control plane ([RFC8402], and [RFC8665] or
+      [RFC8667]).
+
+   *  Segment Routing data plane ([RFC8986] or [RFC8660]).
 
 4.3.  Tactical Traffic Engineering
 
@@ -526,6 +533,27 @@ Table of Contents
    condition, TTE can deactivate the alternate paths and restore normal
    forwarding.
 
+   Dependent Protocols and Features:
+
+   *  When deployed in SR networks:
+
+      -  Loop-free backup path computation (TI-LFA [RFC9855]).
+
+      -  Segment Routing control plane ([RFC8402], and [RFC8665] or
+         [RFC8667]).
+
+      -  Segment Routing data plane ([RFC8986] or [RFC8660]).
+
+   *  When deployed in RSVP-TE
+
+      -  Loop-free backup path computation (RSVP-FRR [RFC4090]).
+
+      -  Notification mechanisms in RSVP-TE ([RFC5712] or
+         [I-D.beeram-teas-rsvp-resource-notifications]).
+
+      -  Distributed Bandwidth Management in RSVP-TE
+         ([I-D.smjh-teas-dist-bw-mgmt-arch]).
+
    TTE builds upon existing loop-free backup path computation
    capabilities such as LFA, TI-LFA, RSVP-TE FRR, and PCE.  Forwarding
    planes must support FIB/LFIB modification for dynamic path
@@ -553,6 +581,15 @@ Table of Contents
    applicable both to immediate adjacency overload and to remote
    adjacency overload.
 
+   Dependent Protocols and Features:
+
+   *  TL-LFA or LFA or RLFA ([RFC9855] or [RFC5286] or [RFC7490]).
+
+   *  Segment Routing control plane ([RFC8402], and [RFC8665] or
+      [RFC8667]).
+
+   *  Segment Routing data plane ([RFC8986] or [RFC8660]).
+
 4.5.  Local Congestion Management
 
    Local Congestion Mitigation (LCM) specified in [LCM] is a controller-
@@ -579,12 +616,20 @@ Table of Contents
    reverts traffic back to native IGP forwarding to avoid persistent
    policy churn.
 
-   LCM relies on BGP-LS [RFC9552] or IGP to collect real-time topology
-   information.  PCEP [RFC5440] is required between the SR PCE and PCC
-   routers for installation and removal of PCE-initiated SR-TE policies.
-   gRPC or SNMP is used for statistics telemetry collection.  Headend
-   routers must support PCE-initiated SR-TE policies with autoroute
-   steering and ECMP over multiple parallel SR-TE policies.
+   Dependent Protocols and Features:
+
+   *  Segment Routing control plane ([RFC8402], and [RFC8665] or
+      [RFC8667]).
+
+   *  Segment Routing Policy ([RFC9256]).
+
+   *  Segment Routing data plane ([RFC8986] or [RFC8660]).
+
+   *  BGP-LS ([RFC9552]).
+
+   *  PCEP Extensions for PCE-Initiated LSP Setup ([RFC8281]).
+
+   *  PCEP Extensions for Segment Routing ([RFC9603] or [RFC8664]).
 
 4.6.  Telemetry-Driven Congestion Optimization
 
@@ -611,6 +656,44 @@ Table of Contents
    bandwidth-utilization reports.  The load on each link is collected
    via streaming telemetry and the Unidirectional Utilized Bandwidth
    carried in IGP/BGP-LS TE metric extensions.
+
+   Dependent Protocols and Features:
+
+   *  Data Plane:
+
+      -  Segment Routing data plane ([RFC8986] or [RFC8660]).
+
+      -  RSVP-TE ([RFC3209]).
+
+   *  Control Plane:
+
+      -  IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth
+         ([RFC7471] or [RFC8570] or [RFC8571]).
+
+      -  IGP and BGP-LS extensions for Unreserved Bandwidth ([RFC3630]
+         or [RFC5305] or [RFC9552]).
+
+      -  In networks with PCEP:
+
+         o  Stateful PCE ([RFC8231] and [RFC8281]).
+
+         o  PCEP for SR ([RFC8664] or [RFC9603]).
+
+      -  In networks with BGP:
+
+         o  BGP for SR Policy ([RFC9830]).
+
+         o  BGP-LS for SR Policy ([RFC9857]).
+
+      -  In networks with NETCONF/YANG: - NETCONF and YANG ([RFC6241]
+         and [RFC7950]).
+
+   *  TE tunnel measurement: - Streaming telemetry, for example gNMI
+      over gRPC([GNMI]).
+
+      -  or IPFIX ([RFC7011]).
+
+      -  or PCEP performance metrics ([I-D.gandhi-pce-pm]).
 
 5.  Applicability to Different Scenarios
 
@@ -875,6 +958,17 @@ Table of Contents
               BCP 197, RFC 7567, DOI 10.17487/RFC7567, July 2015,
               <https://www.rfc-editor.org/info/rfc7567>.
 
+   [GNMI]     "gRPC Network Management Interface (gNMI).
+              <https://github.com/openconfig/reference/blob/master/rpc/
+              gnmi/gnmi-specification.md>", n.d..
+
+   [I-D.beeram-teas-rsvp-resource-notifications]
+              Beeram, V. P. and C. Ramachandran, "RSVP-TE Resource
+              Notifications", Work in Progress, Internet-Draft, draft-
+              beeram-teas-rsvp-resource-notifications-00, 2 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-beeram-
+              teas-rsvp-resource-notifications-00>.
+
    [I-D.czz-rtgwg-elastic-bandwidth-routing]
               Cheng, W., KaZhang, Zhang, L., Contreras, L. M., and J.
               Dong, "Elastic Bandwidth-aware Routing Framework", Work in
@@ -912,6 +1006,14 @@ Table of Contents
               2026, <https://datatracker.ietf.org/doc/html/draft-psenak-
               lsr-igp-dcm-01>.
 
+   [I-D.smjh-teas-dist-bw-mgmt-arch]
+              Arasu, S. M. and J. H. M. K, "An Architecture for
+              Distributed Bandwidth Management Using TE Tunnels and
+              Policies", Work in Progress, Internet-Draft, draft-smjh-
+              teas-dist-bw-mgmt-arch-00, 2 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-smjh-teas-
+              dist-bw-mgmt-arch-00>.
+
    [I-D.stone-rtgwg-telemetry-optimization]
               Stone, A., "Telemetry-Driven Congestion Optimization",
               Work in Progress, Internet-Draft, draft-stone-rtgwg-
@@ -935,6 +1037,16 @@ Table of Contents
    [RFC3180]  Meyer, D. and P. Lothberg, "GLOP Addressing in 233/8",
               BCP 53, RFC 3180, DOI 10.17487/RFC3180, September 2001,
               <https://www.rfc-editor.org/rfc/rfc3180>.
+
+   [RFC3209]  Awduche, D., Berger, L., Gan, D., Li, T., Srinivasan, V.,
+              and G. Swallow, "RSVP-TE: Extensions to RSVP for LSP
+              Tunnels", RFC 3209, DOI 10.17487/RFC3209, December 2001,
+              <https://www.rfc-editor.org/rfc/rfc3209>.
+
+   [RFC3630]  Katz, D., Kompella, K., and D. Yeung, "Traffic Engineering
+              (TE) Extensions to OSPF Version 2", RFC 3630,
+              DOI 10.17487/RFC3630, October 2003,
+              <https://www.rfc-editor.org/rfc/rfc3630>.
 
    [RFC4090]  Pan, P., Ed., Swallow, G., Ed., and A. Atlas, Ed., "Fast
               Reroute Extensions to RSVP-TE for LSP Tunnels", RFC 4090,
@@ -962,6 +1074,10 @@ Table of Contents
               DOI 10.17487/RFC5286, September 2008,
               <https://www.rfc-editor.org/rfc/rfc5286>.
 
+   [RFC5305]  Li, T. and H. Smit, "IS-IS Extensions for Traffic
+              Engineering", RFC 5305, DOI 10.17487/RFC5305, October
+              2008, <https://www.rfc-editor.org/rfc/rfc5305>.
+
    [RFC5340]  Coltun, R., Ferguson, D., Moy, J., and A. Lindem, "OSPF
               for IPv6", RFC 5340, DOI 10.17487/RFC5340, July 2008,
               <https://www.rfc-editor.org/rfc/rfc5340>.
@@ -970,6 +1086,16 @@ Table of Contents
               Element (PCE) Communication Protocol (PCEP)", RFC 5440,
               DOI 10.17487/RFC5440, March 2009,
               <https://www.rfc-editor.org/rfc/rfc5440>.
+
+   [RFC5712]  Meyer, M., Ed. and JP. Vasseur, Ed., "MPLS Traffic
+              Engineering Soft Preemption", RFC 5712,
+              DOI 10.17487/RFC5712, January 2010,
+              <https://www.rfc-editor.org/rfc/rfc5712>.
+
+   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
+              and A. Bierman, Ed., "Network Configuration Protocol
+              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
+              <https://www.rfc-editor.org/rfc/rfc6241>.
 
    [RFC7011]  Claise, B., Ed., Trammell, B., Ed., and P. Aitken,
               "Specification of the IP Flow Information Export (IPFIX)
@@ -982,15 +1108,87 @@ Table of Contents
               Extensions", RFC 7471, DOI 10.17487/RFC7471, March 2015,
               <https://www.rfc-editor.org/rfc/rfc7471>.
 
+   [RFC7490]  Bryant, S., Filsfils, C., Previdi, S., Shand, M., and N.
+              So, "Remote Loop-Free Alternate (LFA) Fast Reroute (FRR)",
+              RFC 7490, DOI 10.17487/RFC7490, April 2015,
+              <https://www.rfc-editor.org/rfc/rfc7490>.
+
    [RFC7841]  Halpern, J., Ed., Daigle, L., Ed., and O. Kolkman, Ed.,
               "RFC Streams, Headers, and Boilerplates", RFC 7841,
               DOI 10.17487/RFC7841, May 2016,
               <https://www.rfc-editor.org/rfc/rfc7841>.
 
+   [RFC7950]  Bjorklund, M., Ed., "The YANG 1.1 Data Modeling Language",
+              RFC 7950, DOI 10.17487/RFC7950, August 2016,
+              <https://www.rfc-editor.org/rfc/rfc7950>.
+
+   [RFC8231]  Crabbe, E., Minei, I., Medved, J., and R. Varga, "Path
+              Computation Element Communication Protocol (PCEP)
+              Extensions for Stateful PCE", RFC 8231,
+              DOI 10.17487/RFC8231, September 2017,
+              <https://www.rfc-editor.org/rfc/rfc8231>.
+
+   [RFC8281]  Crabbe, E., Minei, I., Sivabalan, S., and R. Varga, "Path
+              Computation Element Communication Protocol (PCEP)
+              Extensions for PCE-Initiated LSP Setup in a Stateful PCE
+              Model", RFC 8281, DOI 10.17487/RFC8281, December 2017,
+              <https://www.rfc-editor.org/rfc/rfc8281>.
+
+   [RFC8402]  Filsfils, C., Ed., Previdi, S., Ed., Ginsberg, L.,
+              Decraene, B., Litkowski, S., and R. Shakir, "Segment
+              Routing Architecture", RFC 8402, DOI 10.17487/RFC8402,
+              July 2018, <https://www.rfc-editor.org/rfc/rfc8402>.
+
    [RFC8570]  Ginsberg, L., Ed., Previdi, S., Ed., Giacalone, S., Ward,
               D., Drake, J., and Q. Wu, "IS-IS Traffic Engineering (TE)
               Metric Extensions", RFC 8570, DOI 10.17487/RFC8570, March
               2019, <https://www.rfc-editor.org/rfc/rfc8570>.
+
+   [RFC8571]  Ginsberg, L., Ed., Previdi, S., Wu, Q., Tantsura, J., and
+              C. Filsfils, "BGP - Link State (BGP-LS) Advertisement of
+              IGP Traffic Engineering Performance Metric Extensions",
+              RFC 8571, DOI 10.17487/RFC8571, March 2019,
+              <https://www.rfc-editor.org/rfc/rfc8571>.
+
+   [RFC8660]  Bashandy, A., Ed., Filsfils, C., Ed., Previdi, S.,
+              Decraene, B., Litkowski, S., and R. Shakir, "Segment
+              Routing with the MPLS Data Plane", RFC 8660,
+              DOI 10.17487/RFC8660, December 2019,
+              <https://www.rfc-editor.org/rfc/rfc8660>.
+
+   [RFC8664]  Sivabalan, S., Filsfils, C., Tantsura, J., Henderickx, W.,
+              and J. Hardwick, "Path Computation Element Communication
+              Protocol (PCEP) Extensions for Segment Routing", RFC 8664,
+              DOI 10.17487/RFC8664, December 2019,
+              <https://www.rfc-editor.org/rfc/rfc8664>.
+
+   [RFC8665]  Psenak, P., Ed., Previdi, S., Ed., Filsfils, C., Gredler,
+              H., Shakir, R., Henderickx, W., and J. Tantsura, "OSPF
+              Extensions for Segment Routing", RFC 8665,
+              DOI 10.17487/RFC8665, December 2019,
+              <https://www.rfc-editor.org/rfc/rfc8665>.
+
+   [RFC8667]  Previdi, S., Ed., Ginsberg, L., Ed., Filsfils, C.,
+              Bashandy, A., Gredler, H., and B. Decraene, "IS-IS
+              Extensions for Segment Routing", RFC 8667,
+              DOI 10.17487/RFC8667, December 2019,
+              <https://www.rfc-editor.org/rfc/rfc8667>.
+
+   [RFC8919]  Ginsberg, L., Psenak, P., Previdi, S., Henderickx, W., and
+              J. Drake, "IS-IS Application-Specific Link Attributes",
+              RFC 8919, DOI 10.17487/RFC8919, October 2020,
+              <https://www.rfc-editor.org/rfc/rfc8919>.
+
+   [RFC8920]  Psenak, P., Ed., Ginsberg, L., Henderickx, W., Tantsura,
+              J., and J. Drake, "OSPF Application-Specific Link
+              Attributes", RFC 8920, DOI 10.17487/RFC8920, October 2020,
+              <https://www.rfc-editor.org/rfc/rfc8920>.
+
+   [RFC8986]  Filsfils, C., Ed., Camarillo, P., Ed., Leddy, J., Voyer,
+              D., Matsushima, S., and Z. Li, "Segment Routing over IPv6
+              (SRv6) Network Programming", RFC 8986,
+              DOI 10.17487/RFC8986, February 2021,
+              <https://www.rfc-editor.org/rfc/rfc8986>.
 
    [RFC9256]  Filsfils, C., Talaulikar, K., Ed., Voyer, D., Bogdanov,
               A., and P. Mattes, "Segment Routing Policy Architecture",
@@ -1011,11 +1209,28 @@ Table of Contents
               DOI 10.17487/RFC9552, December 2023,
               <https://www.rfc-editor.org/rfc/rfc9552>.
 
+   [RFC9603]  Li, C., Ed., Kaladharan, P., Sivabalan, S., Koldychev, M.,
+              and Y. Zhu, "Path Computation Element Communication
+              Protocol (PCEP) Extensions for IPv6 Segment Routing",
+              RFC 9603, DOI 10.17487/RFC9603, July 2024,
+              <https://www.rfc-editor.org/rfc/rfc9603>.
+
+   [RFC9830]  Previdi, S., Filsfils, C., Talaulikar, K., Ed., Mattes,
+              P., and D. Jain, "Advertising Segment Routing Policies in
+              BGP", RFC 9830, DOI 10.17487/RFC9830, September 2025,
+              <https://www.rfc-editor.org/rfc/rfc9830>.
+
    [RFC9855]  Bashandy, A., Litkowski, S., Filsfils, C., Francois, P.,
               Decraene, B., and D. Voyer, "Topology Independent Fast
               Reroute Using Segment Routing", RFC 9855,
               DOI 10.17487/RFC9855, October 2025,
               <https://www.rfc-editor.org/rfc/rfc9855>.
+
+   [RFC9857]  Previdi, S., Talaulikar, K., Ed., Dong, J., Gredler, H.,
+              and J. Tantsura, "Advertisement of Segment Routing
+              Policies Using BGP - Link State", RFC 9857,
+              DOI 10.17487/RFC9857, October 2025,
+              <https://www.rfc-editor.org/rfc/rfc9857>.
 
 Acknowledgments
 
@@ -1038,3 +1253,8 @@ Authors' Addresses
    Peter Psenak
    Cisco Systems
    Email: ppsenak@cisco.com
+
+
+   Bruno Decraene
+   Orange
+   Email: bruno.decraene@orange.com
