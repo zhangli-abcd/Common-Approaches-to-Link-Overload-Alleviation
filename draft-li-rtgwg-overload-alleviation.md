@@ -71,7 +71,7 @@ informative:
       - org: "Cisco Systems Inc."
 
   GNMI:
-    title:OpenConfig, "gRPC Network Management Interface (gNMI)", <https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md>
+    title: gRPC Network Management Interface (gNMI). <https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md>
     data: 2023
 
 --- abstract
