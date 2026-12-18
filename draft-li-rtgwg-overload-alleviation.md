@@ -352,11 +352,11 @@ Dependent Protocols and Features:
 
     - or PCEP performance metrics ({{?I-D.gandhi-pce-pm}}).
 
-## Comparision of Approaches
+## Comparison of Approaches
 
 The approaches described in the previous sections pursue the same high-level objective: detect a link overload condition, identify traffic that can be moved, and steer an appropriate portion of that traffic onto acceptable alternate paths without creating secondary overload. They differ in the realization of actions.
 
-{{tab-summary-approaches}} summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
+The following table summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
 
 | Approach | DCM  | EBR | TTE | CA-SR | LCM | TDCO |
 |----------|------|-----|-----|-------|-----|------|
@@ -367,9 +367,7 @@ The approaches described in the previous sections pursue the same high-level obj
 | Overload Notification |Not required,local reaction|Same | RSVP resource notifications or soft preemption  |Same|SNMP|Telemetry or BGP-LS TE or IGP TE |
 |Diverted Traffic Selection|UCMP progressively moves traffic onto OFA paths |Bandwidth-aware UCMP|Policy-based Selection|Loss or delay sensitive flows|Controller computes the minimal traffic to be diverted|Policy-based selection|
 |Traffic Steering|Shortest paths in FlexAlgo|Segment routing strict paths |FIB/LFIB changes activate selected existing alternate paths|FIB changes activate TI-LFA path|Controller computed temporary tactical SR Policies|Controller computed alternate TE tunnels|
-|Traffic Fallback|Gradual return to the primary path when utilization falls below the Restore Threshold|Return to primary paths when the utilization after all traffic returens to the primary path is less than the post-restore threshold|Return to the primary path when utilization falls below the low threshold|Return to the primary path when utilization falls below the congestion recovery threshold| Remove tactical prolicies when utilization falls below the recovery threshold|Returns to the primary link when the link utilization belows the target threshold|
-
-{: #tab-summary-approaches title="Comparison of Link Overload Alleviation Approaches"}
+|Traffic Fallback|Gradual return to the primary path when utilization falls below the Restore Threshold|Return to primary paths when the utilization after all traffic returns to the primary path is less than the post-restore threshold|Return to the primary path when utilization falls below the low threshold|Return to the primary path when utilization falls below the congestion recovery threshold| Remove tactical policies when utilization falls below the recovery threshold|Returns to the primary link when the link utilization below the target threshold|
 
 # Applicability to Different Scenarios {#sec-applicability}
 
