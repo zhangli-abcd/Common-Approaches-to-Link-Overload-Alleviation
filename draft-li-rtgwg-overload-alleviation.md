@@ -180,7 +180,7 @@ Configuration:
 Measurement:
 : In order to determine the load on any link, the link ends measure the traffic over a period of time designed to dampen any peaks caused by short bursts of traffic.
 
-Capacity-Aware topology Database Construction:
+Link Load Signalling:
 : To correctly balance traffic and avoid overloading other links, it is important that the load on other links be known across the network. Depending on the solution approach taken, this information may be needed just locally within the network (for example, a router may need to know the loads on links one or two hops away) or may be needed with wider vision to enable network-wide load distribution. As with the construction of the capacity-aware topology database, this may be achieved by leveraging TE-enhanced IGPs, link affinities of Flex-Algo, or through reporting to a central controller.
 
 Overload Trigger:
@@ -351,6 +351,25 @@ Dependent Protocols and Features:
     - or IPFIX ({{?RFC7011}}).
 
     - or PCEP performance metrics ({{?I-D.gandhi-pce-pm}}).
+
+## Comparision of Approaches
+
+The approaches described in the previous sections pursue the same high-level objective: detect a link overload condition, identify traffic that can be moved, and steer an appropriate portion of that traffic onto acceptable alternate paths without creating secondary overload. They differ in the realization of actions. 
+
+{{tab-summary-approaches}} summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
+
+| Approach | DCM  | EBR | TTE | CA-SR | LCM | TDCO |
+|----------|------|-----|-----|-------|-----|------|
+| Configuration |-|-|-|-|-|-|
+| Measurement   | Local link utilization | Local link utilization | Local link utilization + Flow volume perception| Local link utilization | Local link utilization + Flow volume perception | Local link utilization + Flow volume report through telemetry or IPFIX or PCEP|
+| Link load signalling|Congestion and High Utilization affinities advertised through IGP link attributes|Available and physical bandwidth  advertised through IGP-TE extensions| No signalling |No signalling |Topology and traffic state obtained through BGP-LS or other telemetry|Utilized and Unreserved Bandwidth advertised through IGP and BGP-LS TE extensions|
+| Overload Trigger |Utilization exceeds Congestion Threshold|Same|Same|Same|Same|Same|
+| Overload Notification |Not required,local reaction|Same | RSVP resource notifications or soft preemption  |Same|SNMP|Telemetry or BGP-LS TE or IGP TE |
+|Diverted Traffic Selection|UCMP progressively moves traffic onto OFA paths |Bandwidth-aware UCMP|Policy-based Selection|Loss or delay sensitive flows|Controller computes the minimal traffic to be diverted|Policy-based selection|
+|Traffic Steering|Shortest paths in FlexAlgo|Segment routing strict paths |FIB/LFIB changes activate selected existing alternate paths|FIB changes activate TI-LFA path|Controller computed temporary tactical SR Policies|Controller computed alternate TE tunnels|
+|Traffic Fallback|Gradual return to the primary path when utilization falls below the Restore Threshold|Return to primary paths when the utilization after all traffic returens to the primary path is less than the post-restore threshold|Return to the primary path when utilization falls below the low threshold|Return to the primary path when utilization falls below the congestion recovery threshold| Remove tactical prolicies when utilization falls below the recovery threshold|Returns to the primary link when the link utilization belows the target threshold|
+
+{: #tab-summary-approaches title="Comparison of Link Overload Alleviation Approaches"}
 
 # Applicability to Different Scenarios {#sec-applicability}
 
