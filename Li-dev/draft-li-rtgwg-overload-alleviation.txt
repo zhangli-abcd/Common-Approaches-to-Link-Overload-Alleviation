@@ -5,12 +5,12 @@
 Routing Area Working Group                                      L. Zhang
 Internet-Draft                                                    Huawei
 Intended status: Informational                                 A. Farrel
-Expires: 20 June 2027                                 Old Dog Consulting
+Expires: 21 June 2027                                 Old Dog Consulting
                                                                P. Psenak
                                                            Cisco Systems
                                                              B. Decraene
                                                                   Orange
-                                                        17 December 2026
+                                                        18 December 2026
 
 
              Common Approaches to Link Overload Alleviation
@@ -66,7 +66,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -103,6 +103,7 @@ Table of Contents
      4.4.  Congestion Avoidance using Segment Routing
      4.5.  Local Congestion Management
      4.6.  Telemetry-Driven Congestion Optimization
+     4.7.  Comparison of Approaches
    5.  Applicability to Different Scenarios
      5.1.  Scenario 1: Distributed Alleviation with Flex-Algo Support
      5.2.  Scenario 2: Distributed Alleviation with SR-TE Capability
@@ -357,16 +358,16 @@ Table of Contents
       ends measure the traffic over a period of time designed to dampen
       any peaks caused by short bursts of traffic.
 
-   Capacity-Aware topology Database Construction:  To correctly balance
-      traffic and avoid overloading other links, it is important that
-      the load on other links be known across the network.  Depending on
-      the solution approach taken, this information may be needed just
-      locally within the network (for example, a router may need to know
-      the loads on links one or two hops away) or may be needed with
-      wider vision to enable network-wide load distribution.  As with
-      the construction of the capacity-aware topology database, this may
-      be achieved by leveraging TE-enhanced IGPs, link affinities of
-      Flex-Algo, or through reporting to a central controller.
+   Link Load Signalling:  To correctly balance traffic and avoid
+      overloading other links, it is important that the load on other
+      links be known across the network.  Depending on the solution
+      approach taken, this information may be needed just locally within
+      the network (for example, a router may need to know the loads on
+      links one or two hops away) or may be needed with wider vision to
+      enable network-wide load distribution.  As with the construction
+      of the capacity-aware topology database, this may be achieved by
+      leveraging TE-enhanced IGPs, link affinities of Flex-Algo, or
+      through reporting to a central controller.
 
    Overload Trigger:  The overload condition is triggered when the load
       on a link crosses a configured threshold.  This may be an absolute
@@ -683,6 +684,85 @@ Table of Contents
 
       -  or PCEP performance metrics ([I-D.gandhi-pce-pm]).
 
+4.7.  Comparison of Approaches
+
+   The approaches described in the previous sections pursue the same
+   high-level objective: detect a link overload condition, identify
+   traffic that can be moved, and steer an appropriate portion of that
+   traffic onto acceptable alternate paths without creating secondary
+   overload.  They differ in the realization of actions.
+
+   The following table summarizes these differences of these approaches.
+   The entries indicate the principal realization of each functional
+   action.
+
+   +=============+==============+===========+=============+===========+===========+===========+
+   |Approach     |DCM           |EBR        |TTE          |CA-SR      |LCM        |TDCO       |
+   +=============+==============+===========+=============+===========+===========+===========+
+   |Configuration|-             |-          |-            |-          |-          |-          |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Measurement  |Local link    |Local link |Local link   |Local link |Local link |Local link |
+   |             |utilization   |utilization|utilization +|utilization|utilization|utilization|
+   |             |              |           |Flow volume  |           |+ Flow     |+ Flow     |
+   |             |              |           |perception   |           |volume     |volume     |
+   |             |              |           |             |           |perception |report     |
+   |             |              |           |             |           |           |through    |
+   |             |              |           |             |           |           |telemetry  |
+   |             |              |           |             |           |           |or IPFIX or|
+   |             |              |           |             |           |           |PCEP       |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Link load    |Congestion and|Available  |No signalling|No         |Topology   |Utilized   |
+   |signalling   |High          |and        |             |signalling |and traffic|and        |
+   |             |Utilization   |physical   |             |           |state      |Unreserved |
+   |             |affinities    |bandwidth  |             |           |obtained   |Bandwidth  |
+   |             |advertised    |advertised |             |           |through    |advertised |
+   |             |through IGP   |through    |             |           |BGP-LS or  |through IGP|
+   |             |link          |IGP-TE     |             |           |other      |and BGP-LS |
+   |             |attributes    |extensions |             |           |telemetry  |TE         |
+   |             |              |           |             |           |           |extensions |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Overload     |Utilization   |Same       |Same         |Same       |Same       |Same       |
+   |Trigger      |exceeds       |           |             |           |           |           |
+   |             |Congestion    |           |             |           |           |           |
+   |             |Threshold     |           |             |           |           |           |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Overload     |Not           |Same       |RSVP resource|Same       |SNMP       |Telemetry  |
+   |Notification |required,local|           |notifications|           |           |or BGP-LS  |
+   |             |reaction      |           |or soft      |           |           |TE or IGP  |
+   |             |              |           |preemption   |           |           |TE         |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Diverted     |UCMP          |Bandwidth- |Policy-based |Loss or    |Controller |Policy-    |
+   |Traffic      |progressively |aware UCMP |Selection    |delay      |computes   |based      |
+   |Selection    |moves traffic |           |             |sensitive  |the minimal|selection  |
+   |             |onto OFA paths|           |             |flows      |traffic to |           |
+   |             |              |           |             |           |be diverted|           |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Traffic      |Shortest paths|Segment    |FIB/LFIB     |FIB changes|Controller |Controller |
+   |Steering     |in FlexAlgo   |routing    |changes      |activate   |computed   |computed   |
+   |             |              |strict     |activate     |TI-LFA path|temporary  |alternate  |
+   |             |              |paths      |selected     |           |tactical SR|TE tunnels |
+   |             |              |           |existing     |           |Policies   |           |
+   |             |              |           |alternate    |           |           |           |
+   |             |              |           |paths        |           |           |           |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   |Traffic      |Gradual return|Return to  |Return to the|Return to  |Remove     |Returns to |
+   |Fallback     |to the primary|primary    |primary path |the primary|tactical   |the primary|
+   |             |path when     |paths when |when         |path when  |policies   |link when  |
+   |             |utilization   |the        |utilization  |utilization|when       |the link   |
+   |             |falls below   |utilization|falls below  |falls below|utilization|utilization|
+   |             |the Restore   |after all  |the low      |the        |falls below|below the  |
+   |             |Threshold     |traffic    |threshold    |congestion |the        |target     |
+   |             |              |returns to |             |recovery   |recovery   |threshold  |
+   |             |              |the primary|             |threshold  |threshold  |           |
+   |             |              |path is    |             |           |           |           |
+   |             |              |less than  |             |           |           |           |
+   |             |              |the post-  |             |           |           |           |
+   |             |              |restore    |             |           |           |           |
+   |             |              |threshold  |             |           |           |           |
+   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+
+                                  Table 1
+
 5.  Applicability to Different Scenarios
 
    The approaches described in Section 4 share the common objective of
@@ -871,7 +951,7 @@ Table of Contents
    |         | autonomous        |           | or flow collection     |
    +---------+-------------------+-----------+------------------------+
 
-                                 Table 1
+                                 Table 2
 
    These scenarios are not mutually exclusive, a network may deploy
    controller-based approaches for congestion caused by TE traffic while
