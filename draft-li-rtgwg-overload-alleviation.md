@@ -354,7 +354,7 @@ Dependent Protocols and Features:
 
 ## Comparision of Approaches
 
-The approaches described in the previous sections pursue the same high-level objective: detect a link overload condition, identify traffic that can be moved, and steer an appropriate portion of that traffic onto acceptable alternate paths without creating secondary overload. They differ in the realization of actions. 
+The approaches described in the previous sections pursue the same high-level objective: detect a link overload condition, identify traffic that can be moved, and steer an appropriate portion of that traffic onto acceptable alternate paths without creating secondary overload. They differ in the realization of actions.
 
 {{tab-summary-approaches}} summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
 
