@@ -227,7 +227,7 @@ This section outlines five approaches to link overload alleviation that have bee
 
 Distributed Congestion Mitigation (DCM) described in {{?I-D.psenak-lsr-igp-dcm}} is a distributed and integrated IGP mechanism to mitigate link overload. Its primary objective is to dynamically offload traffic from local overloaded links onto less loaded alternate paths in Offloading Flex Algo (OFA) topologies.
 
-In DCM, each router continuously monitors local link utilization. When link utilization exceeds the configured "Congestion Threshold", the router advertises "Congestion Affinity" via IGP link attributes, which causes the overloaded link to be excluded from a dedicated OFA topology. Additionally, the router also performs traffic offloading to divert the traffic onto the shortest path that avoids any overloaded links. A separate IGP link attribute, "High Utilization Affinity" signals routers participating in the IGP to stop sending new offloaded traffic to the link without impacting existing offloaded traffic. DCM leverages Unequal Cost Multipath (UCMP) to divert traffic from the primary to the offload path (i.e., to offload traffic) in progressively periodic iterations. When link utilization on the overloaded link falls below a configured "Restore Threshold", traffic is gradually moved back (reverted) to the original primary path.
+In DCM, each router continuously monitors local link utilization. When link utilization exceeds the configured "Congestion Threshold", the router advertises "Congestion Affinity" via IGP link attributes, which causes the overloaded link to be excluded from a dedicated OFA topology. Additionally, the router also performs traffic offloading to divert the traffic onto the shortest path that avoids any overloaded links. A separate IGP link attribute, "High Utilization Affinity" signals routers participating in the IGP to stop sending new offloaded traffic to the link without impacting existing offloaded traffic. DCM leverages Unequal Cost Multipath (UCMP) to divert traffic from the primary to the offload path (i.e., to offload traffic) in progressively periodic iterations. When link utilization on the overloaded link falls below a configured "Restore Threshold", traffic is gradually moved back (reverted) to the original primary path. In DCM, participating nodes must implement threshold based link state signaling and obey IGP LSP/LSA update throttling rules.
 
 Dependent Protocols and Features:
 
@@ -238,7 +238,7 @@ Dependent Protocols and Features:
 
 Elastic Bandwidth aware Routing (EBR) specified in {{?I-D.czz-rtgwg-elastic-bandwidth-routing}}, is a distributed dynamic mechanism to alleviate link overload that responds to unexpectedly overloaded links in the network before centralized TE completes global re-optimization. Its core goal is to mitigate in a timely way link overload that was triggered by unexpected reasons by distributing traffic among the shortest paths and load-balancing alternate paths through Segment Routing Traffic Engineering (SR-TE) {{?RFC9256}}.
 
-In EBR, each router monitors local link bandwidth usage and advertises available bandwidth and utilization metrics via extensions to IGP-TE when specific conditions and thresholds are met. Then, each router pre-computes loop-free, preferably disjoint, load-balancing alternate paths for each destination. When the link utilization exceeds the configured "Congestion Threshold", the router uses UCMP to divert specific flows to alternate paths. The diverted traffic is encapsulated using an SR-TE strict path for loop-free forwarding. Path weights are derived from the bottleneck link on each alternate path. Traffic fallback (reversion) is performed when bandwidth utilization on the originally overloaded link drops below a dynamic "Restore Threshold" to restore flows to primary paths.
+In EBR, each router monitors local link bandwidth usage and advertises available bandwidth and utilization metrics via extensions to IGP-TE when specific conditions and thresholds are met. Then, each router pre-computes loop-free, preferably disjoint, load-balancing alternate paths for each destination. When the link utilization exceeds the configured "Congestion Threshold", the router uses UCMP to divert specific flows to alternate paths. The diverted traffic is encapsulated using an SR-TE strict path for loop-free forwarding. Path weights are derived from the bottleneck link on each alternate path. Traffic fallback (reversion) is performed when bandwidth utilization on the originally overloaded link drops below a dynamic "Restore Threshold" to restore flows to primary paths. In EBR, participating nodes must implement threshold based bandwidth utilization advertisement and obey IGP LSP/LSA update throttling rules with configurable threshold.
 
 Dependent Protocols and Features:
 
@@ -264,7 +264,7 @@ Dependent Protocols and Features:
 
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
-- When deployed in RSVP-TE
+- When deployed in RSVP-TE:
 
   - Loop-free backup path computation (RSVP-FRR {{?RFC4090}}).
 
@@ -282,11 +282,13 @@ This approach requires no new protocol extensions, and switches traffic based on
 
 Dependent Protocols and Features:
 
-- TL-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
+- TI-LFA or LFA or RLFA ({{?RFC9855}} or {{?RFC5286}} or {{?RFC7490}}).
 
 - Segment Routing control plane ({{?RFC8402}}, and {{?RFC8665}} or {{?RFC8667}}).
 
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
+
+Additionally, Forwarding planes must support FIB modification for dynamic path adjustment.
 
 ## Local Congestion Management {#sec-approach-LCM}
 
@@ -302,11 +304,13 @@ Dependent Protocols and Features:
 
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
-- BGP-LS ({{?RFC9552}}).
+- BGP-LS or IGP ({{?RFC9552}} or {{?RFC1195}} or {{?RFC2328}} or {{?5340}}}).
 
 - PCEP Extensions for PCE-Initiated LSP Setup ({{?RFC8281}}).
 
 - PCEP Extensions for Segment Routing ({{?RFC9603}} or {{?RFC8664}}).
+
+- SNMP ({{?RFC1157}}).
 
 ## Telemetry-Driven Congestion Optimization {#sec-approach-TDCO}
 
@@ -320,13 +324,13 @@ Dependent Protocols and Features:
 
   - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
-  - RSVP-TE ({{?RFC3209}}).
-
 - Control Plane:
 
   - IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth ({{?RFC7471}} or {{?RFC8570}} or {{?RFC8571}}).
 
   - IGP and BGP-LS extensions for Unreserved Bandwidth ({{?RFC3630}} or {{?RFC5305}} or {{?RFC9552}}).
+ 
+  - RSVP-TE ({{?RFC3209}}).
 
   - In networks with PCEP:
 
@@ -356,7 +360,7 @@ Dependent Protocols and Features:
 
 The approaches described in the previous sections pursue the same high-level objective: detect a link overload condition, identify traffic that can be moved, and steer an appropriate portion of that traffic onto acceptable alternate paths without creating secondary overload. They differ in the realization of actions.
 
-The following table summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
+{{ref-tab1}} summarizes these differences of these approaches. The entries indicate the principal realization of each functional action.
 
 | Approach | DCM  | EBR | TTE | CA-SR | LCM | TDCO |
 |----------|------|-----|-----|-------|-----|------|
@@ -368,6 +372,7 @@ The following table summarizes these differences of these approaches. The entrie
 |Diverted Traffic Selection|UCMP progressively moves traffic onto OFA paths |Bandwidth-aware UCMP|Policy-based Selection|Loss or delay sensitive flows|Controller computes the minimal traffic to be diverted|Policy-based selection|
 |Traffic Steering|Shortest paths in FlexAlgo|Segment routing strict paths |FIB/LFIB changes activate selected existing alternate paths|FIB changes activate TI-LFA path|Controller computed temporary tactical SR Policies|Controller computed alternate TE tunnels|
 |Traffic Fallback|Gradual return to the primary path when utilization falls below the Restore Threshold|Return to primary paths when the utilization after all traffic returns to the primary path is less than the post-restore threshold|Return to the primary path when utilization falls below the low threshold|Return to the primary path when utilization falls below the congestion recovery threshold| Remove tactical policies when utilization falls below the recovery threshold|Returns to the primary link when the link utilization below the target threshold|
+{: #ref-tab1 title="Comparison of Link Overload Alleviation Approaches"}
 
 # Applicability to Different Scenarios {#sec-applicability}
 
