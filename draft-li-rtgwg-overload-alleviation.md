@@ -304,7 +304,7 @@ Dependent Protocols and Features:
 
 - Segment Routing data plane ({{?RFC8986}} or {{?RFC8660}}).
 
-- BGP-LS or IGP ({{?RFC9552}} or {{?RFC1195}} or {{?RFC2328}} or {{?5340}}}).
+- BGP-LS or IGP ({{?RFC9552}} or {{?RFC1195}} or {{?RFC2328}} or {{?5340}}).
 
 - PCEP Extensions for PCE-Initiated LSP Setup ({{?RFC8281}}).
 
