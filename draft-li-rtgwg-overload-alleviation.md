@@ -329,7 +329,7 @@ Dependent Protocols and Features:
   - IGP and BGP-LS extensions for Unidirectional Utilized Bandwidth ({{?RFC7471}} or {{?RFC8570}} or {{?RFC8571}}).
 
   - IGP and BGP-LS extensions for Unreserved Bandwidth ({{?RFC3630}} or {{?RFC5305}} or {{?RFC9552}}).
- 
+
   - RSVP-TE ({{?RFC3209}}).
 
   - In networks with PCEP:
