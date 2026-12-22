@@ -346,11 +346,11 @@ Dependent Protocols and Features:
 
   - In networks with NETCONF/YANG:
 
-	- NETCONF and YANG ({{?RFC6241}} and {{?RFC7950}}).
+    - NETCONF and YANG ({{?RFC6241}} and {{?RFC7950}}).
 
 - TE tunnel measurement:
 
-	- Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
+    - Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
 
     - or IPFIX ({{?RFC7011}}).
 
@@ -368,7 +368,7 @@ The approaches described in the previous sections pursue the same high-level obj
 | Measurement   | Local link utilization | Local link utilization | Local link utilization + Flow volume perception| Local link utilization | Local link utilization + Flow volume perception | Local link utilization + Flow volume report through telemetry or IPFIX or PCEP|
 | Link load signalling|Congestion and High Utilization affinities advertised through IGP link attributes|Available and physical bandwidth  advertised through IGP-TE extensions| No signalling |No signalling |Topology and traffic state obtained through BGP-LS or other telemetry|Utilized and Unreserved Bandwidth advertised through IGP and BGP-LS TE extensions|
 | Overload Trigger |Utilization exceeds Congestion Threshold|Same|Same|Same|Same|Same|
-| Overload Notification |Not required,local reaction|Same | RSVP resource notifications or soft preemption  |Same|SNMP|Telemetry or BGP-LS TE or IGP TE |
+| Overload Notification |Not required,local reaction|Not required,local reaction | RSVP resource notifications or soft preemption  |Not required,local reaction|SNMP|Telemetry or BGP-LS TE or IGP TE |
 |Diverted Traffic Selection|UCMP progressively moves traffic onto OFA paths |Bandwidth-aware UCMP|Policy-based Selection|Loss or delay sensitive flows|Controller computes the minimal traffic to be diverted|Policy-based selection|
 |Traffic Steering|Shortest paths in FlexAlgo|Segment routing strict paths |FIB/LFIB changes activate selected existing alternate paths|FIB changes activate TI-LFA path|Controller computed temporary tactical SR Policies|Controller computed alternate TE tunnels|
 |Traffic Fallback|Gradual return to the primary path when utilization falls below the Restore Threshold|Return to primary paths when the utilization after all traffic returns to the primary path is less than the post-restore threshold|Return to the primary path when utilization falls below the low threshold|Return to the primary path when utilization falls below the congestion recovery threshold| Remove tactical policies when utilization falls below the recovery threshold|Returns to the primary link when the link utilization below the target threshold|
