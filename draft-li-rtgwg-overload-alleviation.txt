@@ -683,11 +683,11 @@ Table of Contents
 
       -  In networks with NETCONF/YANG:
 
-         - NETCONF and YANG ({{RFC6241}} and {{RFC7950}}).
+         o  NETCONF and YANG ([RFC6241] and [RFC7950]).
 
    *  TE tunnel measurement:
 
-        - Streaming telemetry, for example gNMI over gRPC({{GNMI}}).
+      -  Streaming telemetry, for example gNMI over gRPC([GNMI]).
 
       -  or IPFIX ([RFC7011]).
 
@@ -704,70 +704,68 @@ Table of Contents
    Table 1 summarizes these differences of these approaches.  The
    entries indicate the principal realization of each functional action.
 
-   +=============+==============+===========+=============+===========+===========+===========+
-   |Approach     |DCM           |EBR        |TTE          |CA-SR      |LCM        |TDCO       |
-   +=============+==============+===========+=============+===========+===========+===========+
-   |Configuration|-             |-          |-            |-          |-          |-          |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Measurement  |Local link    |Local link |Local link   |Local link |Local link |Local link |
-   |             |utilization   |utilization|utilization +|utilization|utilization|utilization|
-   |             |              |           |Flow volume  |           |+ Flow     |+ Flow     |
-   |             |              |           |perception   |           |volume     |volume     |
-   |             |              |           |             |           |perception |report     |
-   |             |              |           |             |           |           |through    |
-   |             |              |           |             |           |           |telemetry  |
-   |             |              |           |             |           |           |or IPFIX or|
-   |             |              |           |             |           |           |PCEP       |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Link load    |Congestion and|Available  |No signalling|No         |Topology   |Utilized   |
-   |signalling   |High          |and        |             |signalling |and traffic|and        |
-   |             |Utilization   |physical   |             |           |state      |Unreserved |
-   |             |affinities    |bandwidth  |             |           |obtained   |Bandwidth  |
-   |             |advertised    |advertised |             |           |through    |advertised |
-   |             |through IGP   |through    |             |           |BGP-LS or  |through IGP|
-   |             |link          |IGP-TE     |             |           |other      |and BGP-LS |
-   |             |attributes    |extensions |             |           |telemetry  |TE         |
-   |             |              |           |             |           |           |extensions |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Overload     |Utilization   |Same       |Same         |Same       |Same       |Same       |
-   |Trigger      |exceeds       |           |             |           |           |           |
-   |             |Congestion    |           |             |           |           |           |
-   |             |Threshold     |           |             |           |           |           |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Overload     |Not           |Same       |RSVP resource|Same       |SNMP       |Telemetry  |
-   |Notification |required,local|           |notifications|           |           |or BGP-LS  |
-   |             |reaction      |           |or soft      |           |           |TE or IGP  |
-   |             |              |           |preemption   |           |           |TE         |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Diverted     |UCMP          |Bandwidth- |Policy-based |Loss or    |Controller |Policy-    |
-   |Traffic      |progressively |aware UCMP |Selection    |delay      |computes   |based      |
-   |Selection    |moves traffic |           |             |sensitive  |the minimal|selection  |
-   |             |onto OFA paths|           |             |flows      |traffic to |           |
-   |             |              |           |             |           |be diverted|           |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Traffic      |Shortest paths|Segment    |FIB/LFIB     |FIB changes|Controller |Controller |
-   |Steering     |in FlexAlgo   |routing    |changes      |activate   |computed   |computed   |
-   |             |              |strict     |activate     |TI-LFA path|temporary  |alternate  |
-   |             |              |paths      |selected     |           |tactical SR|TE tunnels |
-   |             |              |           |existing     |           |Policies   |           |
-   |             |              |           |alternate    |           |           |           |
-   |             |              |           |paths        |           |           |           |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
-   |Traffic      |Gradual return|Return to  |Return to the|Return to  |Remove     |Returns to |
-   |Fallback     |to the primary|primary    |primary path |the primary|tactical   |the primary|
-   |             |path when     |paths when |when         |path when  |policies   |link when  |
-   |             |utilization   |the        |utilization  |utilization|when       |the link   |
-   |             |falls below   |utilization|falls below  |falls below|utilization|utilization|
-   |             |the Restore   |after all  |the low      |the        |falls below|below the  |
-   |             |Threshold     |traffic    |threshold    |congestion |the        |target     |
-   |             |              |returns to |             |recovery   |recovery   |threshold  |
-   |             |              |the primary|             |threshold  |threshold  |           |
-   |             |              |path is    |             |           |           |           |
-   |             |              |less than  |             |           |           |           |
-   |             |              |the post-  |             |           |           |           |
-   |             |              |restore    |             |           |           |           |
-   |             |              |threshold  |             |           |           |           |
-   +-------------+--------------+-----------+-------------+-----------+-----------+-----------+
+   +=============+==============+==============+=============+==============+===========+===========+
+   |Approach     |DCM           |EBR           |TTE          |CA-SR         |LCM        |TDCO       |
+   +=============+==============+==============+=============+==============+===========+===========+
+   |Configuration|-             |-             |-            |-             |-          |-          |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Measurement  |Local link    |Local link    |Local link   |Local link    |Local link |Local link |
+   |             |utilization   |utilization   |utilization +|utilization   |utilization|utilization|
+   |             |              |              |Flow volume  |              |+ Flow     |+ Flow     |
+   |             |              |              |perception   |              |volume     |volume     |
+   |             |              |              |             |              |perception |report     |
+   |             |              |              |             |              |           |through    |
+   |             |              |              |             |              |           |telemetry  |
+   |             |              |              |             |              |           |or IPFIX or|
+   |             |              |              |             |              |           |PCEP       |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Link load    |Congestion and|Available and |No signalling|No signalling |Topology   |Utilized   |
+   |signalling   |High          |physical      |             |              |and traffic|and        |
+   |             |Utilization   |bandwidth     |             |              |state      |Unreserved |
+   |             |affinities    |advertised    |             |              |obtained   |Bandwidth  |
+   |             |advertised    |through IGP-TE|             |              |through    |advertised |
+   |             |through IGP   |extensions    |             |              |BGP-LS or  |through IGP|
+   |             |link          |              |             |              |other      |and BGP-LS |
+   |             |attributes    |              |             |              |telemetry  |TE         |
+   |             |              |              |             |              |           |extensions |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Overload     |Utilization   |Same          |Same         |Same          |Same       |Same       |
+   |Trigger      |exceeds       |              |             |              |           |           |
+   |             |Congestion    |              |             |              |           |           |
+   |             |Threshold     |              |             |              |           |           |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Overload     |Not           |Not           |RSVP resource|Not           |SNMP       |Telemetry  |
+   |Notification |required,local|required,local|notifications|required,local|           |or BGP-LS  |
+   |             |reaction      |reaction      |or soft      |reaction      |           |TE or IGP  |
+   |             |              |              |preemption   |              |           |TE         |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Diverted     |UCMP          |Bandwidth-    |Policy-based |Loss or delay |Controller |Policy-    |
+   |Traffic      |progressively |aware UCMP    |Selection    |sensitive     |computes   |based      |
+   |Selection    |moves traffic |              |             |flows         |the minimal|selection  |
+   |             |onto OFA paths|              |             |              |traffic to |           |
+   |             |              |              |             |              |be diverted|           |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Traffic      |Shortest paths|Segment       |FIB/LFIB     |FIB changes   |Controller |Controller |
+   |Steering     |in FlexAlgo   |routing strict|changes      |activate TI-  |computed   |computed   |
+   |             |              |paths         |activate     |LFA path      |temporary  |alternate  |
+   |             |              |              |selected     |              |tactical SR|TE tunnels |
+   |             |              |              |existing     |              |Policies   |           |
+   |             |              |              |alternate    |              |           |           |
+   |             |              |              |paths        |              |           |           |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
+   |Traffic      |Gradual return|Return to     |Return to the|Return to the |Remove     |Returns to |
+   |Fallback     |to the primary|primary paths |primary path |primary path  |tactical   |the primary|
+   |             |path when     |when the      |when         |when          |policies   |link when  |
+   |             |utilization   |utilization   |utilization  |utilization   |when       |the link   |
+   |             |falls below   |after all     |falls below  |falls below   |utilization|utilization|
+   |             |the Restore   |traffic       |the low      |the congestion|falls below|below the  |
+   |             |Threshold     |returns to the|threshold    |recovery      |the        |target     |
+   |             |              |primary path  |             |threshold     |recovery   |threshold  |
+   |             |              |is less than  |             |              |threshold  |           |
+   |             |              |the post-     |             |              |           |           |
+   |             |              |restore       |             |              |           |           |
+   |             |              |threshold     |             |              |           |           |
+   +-------------+--------------+--------------+-------------+--------------+-----------+-----------+
 
         Table 1: Comparison of Link Overload Alleviation Approaches
 
